@@ -103,25 +103,37 @@ export function InstagramLink({ location, children, onClick, ...rest }: AnchorPr
   );
 }
 
-/* Botão principal: agendar pelo WhatsApp. Retângulo de cantos discretos, sem efeito. */
+/* Texto do botão em dobro: no hover o primeiro sobe e a cópia entra por baixo (ver .roll em styles.css). */
+export function Roll({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="roll">
+      <span>{children}</span>
+      <span aria-hidden="true">{children}</span>
+    </span>
+  );
+}
+
+/* Botão principal: agendar pelo WhatsApp. Acompanha o cursor de leve (data-magnetic). */
 export function PrimaryCta({
   message,
   location,
   children,
   tone = "navy",
+  magnetic = true,
   className,
 }: {
   location: string;
   message?: string;
   children: React.ReactNode;
   tone?: "navy" | "white";
+  magnetic?: boolean;
   className?: string;
 }) {
   const colors = { navy: "bg-navy-500 text-white hover:bg-navy-700", white: "bg-white text-navy-600 hover:bg-navy-50" }[tone];
   return (
-    <WhatsAppLink message={message} location={location} className={`btn ${colors} ${className ?? ""}`}>
+    <WhatsAppLink message={message} location={location} data-magnetic={magnetic ? "" : undefined} className={`btn ${colors} ${className ?? ""}`}>
       <WhatsappLogo weight="fill" className="h-5 w-5 shrink-0" />
-      {children}
+      <Roll>{children}</Roll>
     </WhatsAppLink>
   );
 }
@@ -135,16 +147,16 @@ export function PhoneCta({ location, tone = "navy", className }: { location: str
   return (
     <PhoneLink location={location} className={`btn nums ${colors} ${className ?? ""}`} aria-label={`Ligar para ${CLINIC.phoneDisplay}`}>
       <Phone weight="fill" className="h-[18px] w-[18px] shrink-0" />
-      {CLINIC.phoneDisplay}
+      <Roll>{CLINIC.phoneDisplay}</Roll>
     </PhoneLink>
   );
 }
 
-/* Link de texto: sublinhado simples e seta. */
+/* Link de texto: sublinhado simples e seta que avança no hover. */
 export function TextLink({ href, children, className, tone = "navy" }: { href: string; children: React.ReactNode; className?: string; tone?: "navy" | "white" }) {
   const color = { navy: "text-navy-500 decoration-navy-500/35 hover:decoration-navy-500", white: "text-white decoration-white/45 hover:decoration-white" }[tone];
   return (
-    <a href={href} className={`inline-flex min-h-[44px] items-center gap-1.5 text-[0.95rem] font-medium underline underline-offset-4 transition-colors ${color} ${className ?? ""}`}>
+    <a href={href} className={`text-link inline-flex min-h-[44px] items-center gap-1.5 text-[0.95rem] font-medium underline underline-offset-4 transition-colors ${color} ${className ?? ""}`}>
       {children}
       <ArrowRight weight="bold" className="h-3.5 w-3.5" />
     </a>

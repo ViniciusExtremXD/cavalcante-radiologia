@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Minus, Plus } from "@phosphor-icons/react";
 import { FAQ, QUESTION_WA_MESSAGE, noBreakPhone } from "../data/site";
 import { PrimaryCta } from "../components/cta";
 import { SECTION_GRID, SectionHead } from "../components/ui";
@@ -8,21 +7,23 @@ import { SECTION_GRID, SectionHead } from "../components/ui";
 export function Faq() {
   const [open, setOpen] = useState<number>(0);
   return (
-    <section id="duvidas" className="bg-white py-16 sm:py-20 lg:py-24">
+    <section id="duvidas" className="bg-white py-16 sm:py-20 lg:py-28">
       <div className={SECTION_GRID}>
         <SectionHead title="Dúvidas frequentes">
           <p>Não encontrou a sua dúvida? Mande uma mensagem e a equipe responde.</p>
-          <PrimaryCta location="duvidas" message={QUESTION_WA_MESSAGE} className="mt-7">
-            Tirar uma dúvida
-          </PrimaryCta>
+          <div className="mt-7">
+            <PrimaryCta location="duvidas" message={QUESTION_WA_MESSAGE}>
+              Tirar uma dúvida
+            </PrimaryCta>
+          </div>
         </SectionHead>
 
-        <ul className="border-t border-navy-500 lg:col-span-8">
+        <ul data-draw="strong" data-stagger className="lg:col-span-8">
           {FAQ.map((f, i) => {
             const on = open === i;
             const id = `faq-${i}`;
             return (
-              <li key={f.q} className="border-b border-rule">
+              <li key={f.q} data-draw="">
                 <h3>
                   <button
                     type="button"
@@ -30,10 +31,10 @@ export function Faq() {
                     aria-expanded={on}
                     aria-controls={`${id}-a`}
                     onClick={() => setOpen(on ? -1 : i)}
-                    className="flex min-h-[60px] w-full items-center justify-between gap-5 py-4 text-left text-[1.06rem] font-medium leading-snug text-navy-500 hover:text-navy-400"
+                    className="flex min-h-[64px] w-full items-center justify-between gap-5 py-4 text-left text-[1.06rem] font-medium leading-snug text-navy-500 transition-colors duration-300 hover:text-navy-400"
                   >
                     {f.q}
-                    {on ? <Minus weight="bold" className="h-4 w-4 shrink-0" /> : <Plus weight="bold" className="h-4 w-4 shrink-0" />}
+                    <span aria-hidden className="pm" />
                   </button>
                 </h3>
                 <div id={`${id}-a`} role="region" aria-labelledby={`${id}-q`} className="collapse-row" data-open={on} aria-hidden={!on}>

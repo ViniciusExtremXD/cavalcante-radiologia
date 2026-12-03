@@ -1,7 +1,7 @@
 # Cavalcante Radiologia · site institucional
 
 Site de uma página da **Cavalcante Radiologia, clínica de radiologia em Cotia/SP**: raio-X digital com laudo médico, raio-X para saúde ocupacional, densitometria óssea e corporal, mamografia digital e escanometria.
-Mesma base técnica da Crescer Pediatria Integrada e da Dra. Bianca Albuquerque: **Vite 5 + React 18 + TypeScript + Tailwind 3 + Phosphor**, com o HTML pré-renderizado no build (SEO).
+Mesma base técnica da Crescer Pediatria Integrada e da Dra. Bianca Albuquerque: **Vite 5 + React 18 + TypeScript + Tailwind 3 + GSAP (ScrollTrigger, SplitText) + Lenis + Phosphor**, com o HTML pré-renderizado no build (SEO).
 
 - Repositório: https://github.com/ViniciusExtremXD/cavalcante-radiologia (branch `main`)
 - Prévia: https://viniciusextremxd.github.io/cavalcante-radiologia/ (branch `gh-pages`, fora dos buscadores)
@@ -44,7 +44,17 @@ public/logo-cavalcante*.svg, simbolo.svg   logo vetorizado (versão para fundo c
 
 ## Movimento
 
-Quase nenhum, de propósito: o topo aparece em sequência curta ao carregar (`.rise`) e as respostas das dúvidas abrem pela altura. Quem pede "reduzir movimento" no sistema não vê nem isso. Sem abertura, parallax, faixa rolante ou rolagem suave por biblioteca.
+Tudo em `src/lib/motion.ts` (GSAP + ScrollTrigger + SplitText, rolagem suave com Lenis). A marcação declara o movimento com atributos (`data-reveal`, `data-stagger`, `data-draw`, `data-scan`, `data-parallax`, `data-expand`, `data-step`, `data-magnetic`); a lista completa está no topo do arquivo.
+
+- **Assinatura: varredura.** As fotos abrem de cima para baixo atrás de uma linha de luz, como o braço do densitômetro passando sobre a mesa, e assentam de um zoom leve. Depois deslizam dentro da moldura na rolagem (parallax), em velocidades diferentes.
+- **Entrada do topo:** título linha a linha por baixo de uma máscara, foto com a varredura, texto, botões e a ficha em cascata.
+- **Títulos de seção** entram linha a linha; listas e tabelas em cascata com os fios se desenhando da esquerda para a direita.
+- **Densitometria:** o bloco azul abre até as bordas da tela conforme chega.
+- **Como agendar:** linha do tempo; cada número acende ao chegar no meio da tela e a linha até o próximo se preenche com a rolagem.
+- **Cabeçalho** some ao descer e volta ao subir; o link da seção atual fica marcado; barra fina de progresso no topo.
+- **Microinterações:** texto dos botões rola no hover, botões principais acompanham o cursor de leve (só mouse), fundo que corre nas linhas da tabela de exames, mais/menos que gira nas dúvidas, menu do celular em cortina.
+- **Reduzir movimento:** `RESPECT_REDUCED_MOTION = false` no script do `index.html` (mesma escolha da Crescer e da Dra. Bianca). Com `true`, quem pede menos movimento no sistema vê o site parado.
+- **Segurança:** os estados iniciais ficam no CSS sob `html.motion`. Sem JavaScript, ou se o módulo não rodar em 4 s, a classe sai e tudo aparece. Os títulos voltam ao texto original depois de animados (quebra de linha correta ao girar a tela).
 
 ## Medição
 

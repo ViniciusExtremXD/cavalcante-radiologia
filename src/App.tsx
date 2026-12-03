@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { pushEvent } from "./data/site";
+import { initMotion } from "./lib/motion";
 import { CookieNotice, Header, MobileBar } from "./components/chrome";
 import { Hero } from "./sections/Hero";
 import { Exams } from "./sections/Exams";
@@ -12,6 +13,8 @@ import { Contact } from "./sections/Contact";
 import { Footer } from "./sections/Footer";
 
 export default function App() {
+  useEffect(() => initMotion(), []);
+
   useEffect(() => {
     // Quais partes da página o visitante chega a ver (uma vez por seção). Só o id da seção, nada de saúde.
     const seen = new Set<string>();

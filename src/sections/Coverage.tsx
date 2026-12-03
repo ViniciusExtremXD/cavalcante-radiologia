@@ -10,33 +10,43 @@ import { CONTAINER } from "../components/ui";
  */
 export function Coverage() {
   return (
-    <section id="convenio" className="border-b border-rule bg-paper py-16 sm:py-20 lg:py-24">
+    <section id="convenio" className="border-b border-rule bg-paper py-16 sm:py-20 lg:py-28">
       <div className={`${CONTAINER} grid gap-y-12 lg:grid-cols-2 lg:gap-x-0`}>
         <div className="lg:pr-14">
-          <h2 className="h2 text-balance text-navy-500">Atendemos o convênio {CLINIC.insurance}</h2>
-          <p className="mt-4 max-w-[30rem] text-pretty text-ink-muted">Quem tem {CLINIC.insurance} pode fazer estes exames aqui, em Cotia:</p>
-          <ul className="mt-5 max-w-[30rem] border-t border-rule">
+          <h2 data-reveal="lines" className="h2 text-balance text-navy-500">
+            Atendemos o convênio {CLINIC.insurance}
+          </h2>
+          <p data-reveal className="mt-4 max-w-[30rem] text-pretty text-ink-muted">
+            Quem tem {CLINIC.insurance} pode fazer estes exames aqui, em Cotia:
+          </p>
+          <ul data-draw="top" data-stagger className="mt-5 max-w-[30rem]">
             {INSURED_EXAMS.map((e) => (
-              <li key={e} className="flex items-center gap-3 border-b border-rule py-3 font-medium text-navy-500">
+              <li key={e} data-draw="" className="flex items-center gap-3 py-3 font-medium text-navy-500">
                 <Check weight="bold" className="h-4 w-4 shrink-0" />
                 {e}
               </li>
             ))}
           </ul>
-          <p className="mt-4 max-w-[30rem] text-[0.92rem] text-ink-muted">Para outras formas de atendimento e valores, fale com a nossa equipe.</p>
-          <PrimaryCta location="convenio" className="mt-7">
-            Agendar exame
-          </PrimaryCta>
+          <p data-reveal className="mt-4 max-w-[30rem] text-[0.92rem] text-ink-muted">
+            Para outras formas de atendimento e valores, fale com a nossa equipe.
+          </p>
+          <div data-reveal className="mt-7">
+            <PrimaryCta location="convenio">Agendar exame</PrimaryCta>
+          </div>
         </div>
 
         <div className="border-t border-rule pt-12 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0">
-          <h2 className="h2 text-balance text-navy-500">Raio-X ocupacional para empresas</h2>
-          <p className="mt-4 max-w-[30rem] text-pretty text-ink-muted">
+          <h2 data-reveal="lines" className="h2 text-balance text-navy-500">
+            Raio-X ocupacional para empresas
+          </h2>
+          <p data-reveal className="mt-4 max-w-[30rem] text-pretty text-ink-muted">
             Fazemos o raio-X dos exames ocupacionais dos seus colaboradores, inclusive com laudo OIT. O atendimento é combinado direto com a nossa equipe.
           </p>
-          <PrimaryCta location="empresas" message={BUSINESS_WA_MESSAGE} className="mt-7">
-            Falar com a equipe
-          </PrimaryCta>
+          <div data-reveal className="mt-7">
+            <PrimaryCta location="empresas" message={BUSINESS_WA_MESSAGE}>
+              Falar com a equipe
+            </PrimaryCta>
+          </div>
         </div>
       </div>
     </section>

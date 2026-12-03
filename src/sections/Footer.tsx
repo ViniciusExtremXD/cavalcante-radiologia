@@ -7,8 +7,8 @@ import { CONTAINER } from "../components/ui";
 export function Footer() {
   const item = "inline-flex min-h-[40px] items-center text-white/90 hover:text-white hover:underline hover:underline-offset-4";
   return (
-    <footer className="on-dark bg-navy-700 pb-28 pt-14 text-[0.95rem] text-white md:pb-10">
-      <div className={CONTAINER}>
+    <footer className="on-dark overflow-hidden bg-navy-700 pb-28 pt-14 text-[0.95rem] text-white md:pb-10">
+      <div data-footer-inner className={CONTAINER}>
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
             <Logo tone="dark" className="h-auto w-[190px]" />

@@ -2,10 +2,13 @@ import { STEPS, noBreakPhone } from "../data/site";
 import { PhoneCta, PrimaryCta } from "../components/cta";
 import { SECTION_GRID, SectionHead } from "../components/ui";
 
-/* Como agendar: é uma sequência de verdade, por isso a numeração. */
+/*
+ * Como agendar: é uma sequência de verdade, por isso a linha do tempo numerada. Cada número acende quando
+ * o passo chega ao meio da tela, e a linha até o próximo se preenche com a rolagem.
+ */
 export function Steps() {
   return (
-    <section id="agendar" className="border-y border-rule bg-paper py-16 sm:py-20 lg:py-24">
+    <section id="agendar" className="border-y border-rule bg-paper py-16 sm:py-20 lg:py-28">
       <div className={SECTION_GRID}>
         <SectionHead title="Como agendar">
           <p>O agendamento é feito pelo WhatsApp ou por telefone.</p>
@@ -15,13 +18,18 @@ export function Steps() {
           </div>
         </SectionHead>
 
-        <ol className="lg:col-span-8">
+        <ol data-steps className="lg:col-span-8">
           {STEPS.map((s, i) => (
-            <li key={s.title} className="grid grid-cols-[2.25rem_1fr] gap-x-3 border-t border-rule py-6 first:border-navy-500 last:border-b sm:grid-cols-[3.5rem_1fr]">
-              <span aria-hidden className="nums text-[1.4rem] font-medium leading-tight text-navy-300">
+            <li key={s.title} data-step className="step relative grid grid-cols-[2.5rem_1fr] gap-x-5 pb-12 last:pb-0 sm:gap-x-7">
+              {i < STEPS.length - 1 && (
+                <span aria-hidden className="absolute bottom-0 left-[1.25rem] top-10 w-px -translate-x-1/2 bg-rule">
+                  <span data-fill className="block h-full w-full origin-top bg-navy-500" />
+                </span>
+              )}
+              <span aria-hidden className="step-num nums relative z-[1] grid h-10 w-10 place-items-center rounded-full border border-navy-500/30 bg-paper text-[1rem] font-medium text-navy-500">
                 {i + 1}
               </span>
-              <div>
+              <div data-reveal className="pt-1.5">
                 <h3 className="h3 text-navy-500">{s.title}</h3>
                 <p className="mt-1.5 max-w-[36rem] text-pretty text-[0.98rem] text-ink-muted">{noBreakPhone(s.text)}</p>
               </div>

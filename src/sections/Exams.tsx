@@ -6,11 +6,12 @@ import { SECTION_GRID, SectionHead } from "../components/ui";
 /*
  * Exames em tabela: nome, o que é e se o convênio cobre. Tudo visível de uma vez, sem abre-e-fecha,
  * porque os textos são curtos e o público inclui gente que não vai sair clicando para descobrir.
+ * As linhas entram em cascata com o fio se desenhando; no hover, o fundo corre da esquerda.
  */
 export function Exams() {
   const cols = "lg:grid lg:grid-cols-[minmax(0,15.5rem)_minmax(0,1fr)_7.5rem] lg:gap-x-8";
   return (
-    <section id="exames" className="bg-white py-16 sm:py-20 lg:py-24">
+    <section id="exames" className="bg-white py-16 sm:py-20 lg:py-28">
       <div className={SECTION_GRID}>
         <SectionHead title="Exames realizados">
           <p>Exames de imagem para adultos e crianças, sempre com hora marcada.</p>
@@ -21,14 +22,14 @@ export function Exams() {
         </SectionHead>
 
         <div className="lg:col-span-8">
-          <div className={`label hidden border-b border-navy-500 pb-2.5 text-ink-muted ${cols}`} aria-hidden>
+          <div data-reveal className={`label hidden pb-2.5 text-ink-muted ${cols}`} aria-hidden>
             <span>Exame</span>
             <span>Sobre o exame</span>
             <span>Convênio</span>
           </div>
-          <ul className="border-t border-navy-500 lg:border-t-0">
+          <ul data-draw="strong" data-stagger>
             {EXAMS.map((e) => (
-              <li key={e.id} className={`border-b border-rule py-6 lg:items-start ${cols}`}>
+              <li key={e.id} data-draw="" className={`row-hover py-6 lg:items-start ${cols}`}>
                 <h3 className="h3 text-navy-500">{e.name}</h3>
                 <div className="mt-2 lg:mt-0">
                   {e.text.map((t) => (
@@ -55,9 +56,11 @@ export function Exams() {
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-[0.9rem] text-ink-muted">Para outras formas de atendimento e valores, fale com a equipe pelo WhatsApp ou por telefone.</p>
+          <p data-reveal className="mt-4 text-[0.9rem] text-ink-muted">
+            Para outras formas de atendimento e valores, fale com a equipe pelo WhatsApp ou por telefone.
+          </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3 lg:hidden">
+          <div data-reveal className="mt-8 flex flex-wrap items-center gap-3 lg:hidden">
             <PrimaryCta location="exames">Agendar exame</PrimaryCta>
             <PhoneCta location="exames" />
           </div>

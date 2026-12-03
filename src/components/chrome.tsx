@@ -1,22 +1,53 @@
-import { useEffect, useRef, useState } from "react";
-import { Clock, List, MapPin, Phone, WhatsappLogo, X } from "@phosphor-icons/react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { Clock, MapPin, Phone, WhatsappLogo } from "@phosphor-icons/react";
 import { CLINIC, NAV_LINKS, WEEK, assetUrl, clinicStatus, pushEvent } from "../data/site";
 import { useClinicNow } from "../lib/today";
-import { MapsLink, PhoneLink, WhatsAppLink } from "./cta";
+import { lockScroll } from "../lib/motion";
+import { MapsLink, PhoneLink, Roll, WhatsAppLink } from "./cta";
 import { Logo } from "./brand";
 import { CONTAINER } from "./ui";
 
-function lockScroll(locked: boolean) {
-  document.documentElement.style.overflow = locked ? "hidden" : "";
-}
+/* useLayoutEffect só no navegador (o HTML é pré-renderizado no build). */
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /* ───────────── Faixa de serviço (endereço, horário de hoje, telefone) e cabeçalho ───────────── */
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const now = useClinicNow();
+  const headerRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const tl = useRef<gsap.core.Timeline | null>(null);
+
+  // Menu do celular: a cortina desce do cabeçalho e os links sobem um a um. Fechar toca ao contrário.
+  useIsoLayoutEffect(() => {
+    const menu = menuRef.current;
+    if (!menu) return;
+    const ctx = gsap.context(() => {
+      gsap.set(menu, { autoAlpha: 0 });
+      tl.current = gsap
+        .timeline({ paused: true })
+        .set(menu, { autoAlpha: 1 })
+        .fromTo(menu, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7, ease: "power3.inOut" })
+        .fromTo(menu.querySelectorAll("[data-menu-item]"), { yPercent: 60, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.6, stagger: 0.05, ease: "power3.out" }, 0.3);
+    });
+    return () => ctx.revert();
+  }, []);
 
   useEffect(() => {
+    const header = headerRef.current;
+    const menu = menuRef.current;
+    if (!header || !menu) return;
+    header.dataset.menu = open ? "open" : "closed";
+    if (open) {
+      header.dataset.hidden = "false";
+      menu.style.top = `${header.getBoundingClientRect().bottom}px`;
+      tl.current?.timeScale(1).play();
+    } else {
+      tl.current?.timeScale(1.6).reverse();
+    }
+    menu.toggleAttribute("inert", !open);
     if (!open) return;
     lockScroll(true);
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -31,6 +62,8 @@ export function Header() {
 
   return (
     <>
+      <div data-progress aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] origin-left scale-x-0 bg-navy-400" />
+
       <div className="on-dark hidden bg-navy-600 text-[0.84rem] text-white md:block">
         <div className={`${CONTAINER} flex min-h-[40px] items-center justify-between gap-6`}>
           <MapsLink location="faixa_topo" className="inline-flex items-center gap-2 hover:underline hover:underline-offset-4">
@@ -50,17 +83,18 @@ export function Header() {
         </div>
       </div>
 
-      <header className="sticky top-0 z-50 border-b border-rule bg-white">
+      <header ref={headerRef} data-header className="sticky top-0 z-50 border-b border-rule bg-white">
         <nav className={`${CONTAINER} flex h-16 items-center justify-between gap-4`} aria-label="Principal">
-          <a href="#topo" className="flex min-h-[44px] shrink-0 items-center" aria-label={`${CLINIC.name}: início`}>
+          <a href="#topo" className="flex min-h-[44px] shrink-0 items-center" aria-label={`${CLINIC.name}: início`} onClick={() => setOpen(false)}>
             <Logo eager className="h-[36px] w-auto sm:h-[40px]" />
           </a>
 
-          <ul className="hidden items-center gap-1 xl:flex">
+          <ul className="hidden items-center xl:flex">
             {NAV_LINKS.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="flex h-11 items-center whitespace-nowrap rounded-[4px] px-3 text-[0.9rem] text-ink transition-colors hover:bg-paper hover:text-navy-500">
+                <a href={l.href} className="nav-link relative flex h-11 items-center whitespace-nowrap px-3 text-[0.9rem] text-ink transition-colors duration-300 hover:text-navy-500">
                   {l.label}
+                  <span aria-hidden className="u" />
                 </a>
               </li>
             ))}
@@ -75,47 +109,51 @@ export function Header() {
               <Phone weight="fill" className="h-[18px] w-[18px]" />
             </PhoneLink>
             <WhatsAppLink location="nav" className="btn hidden !min-h-[2.75rem] bg-navy-500 !text-[0.92rem] text-white hover:bg-navy-700 md:inline-flex">
-              <WhatsappLogo weight="fill" className="h-[18px] w-[18px]" /> Agendar exame
+              <WhatsappLogo weight="fill" className="h-[18px] w-[18px]" />
+              <Roll>Agendar exame</Roll>
             </WhatsAppLink>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="grid h-11 w-11 place-items-center rounded-[6px] border border-navy-500/30 text-navy-500 xl:hidden"
+              className="group grid h-11 w-11 place-items-center rounded-[6px] border border-navy-500/30 text-navy-500 xl:hidden"
               aria-label={open ? "Fechar menu" : "Abrir menu"}
               aria-expanded={open}
               aria-controls="menu-mobile"
             >
-              {open ? <X weight="bold" className="h-5 w-5" /> : <List weight="bold" className="h-5 w-5" />}
+              {/* Três traços que viram um X */}
+              <span aria-hidden className="relative block h-3.5 w-5">
+                <span className={`absolute left-0 top-0 h-[2px] w-5 rounded bg-current transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] ${open ? "translate-y-[6px] rotate-45" : ""}`} />
+                <span className={`absolute left-0 top-[6px] h-[2px] w-5 rounded bg-current transition-[opacity,transform] duration-300 ${open ? "scale-x-0 opacity-0" : ""}`} />
+                <span className={`absolute left-0 top-[12px] h-[2px] w-5 rounded bg-current transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] ${open ? "-translate-y-[6px] -rotate-45" : ""}`} />
+              </span>
             </button>
           </div>
         </nav>
 
-        {open && (
-          <div id="menu-mobile" className="absolute inset-x-0 top-full flex h-[calc(100dvh-4rem)] flex-col overflow-y-auto border-t border-rule bg-white xl:hidden">
-            <ul className={`${CONTAINER} w-full`}>
-              {NAV_LINKS.map((l) => (
-                <li key={l.href} className="border-b border-rule">
-                  <a href={l.href} onClick={() => setOpen(false)} className="flex min-h-[58px] items-center text-[1.15rem] font-medium text-navy-500">
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <div className={`${CONTAINER} mt-auto grid w-full gap-3 pb-8 pt-8`}>
-              <p className="nums text-[0.95rem] text-ink-muted">
-                {CLINIC.address.street}, Centro, {CLINIC.address.city}
-                <br />
-                Seg. a sex.: 08h às 12h e 14h às 16h. Sáb.: 08h às 11h
-              </p>
-              <WhatsAppLink location="menu_mobile" onClick={() => setOpen(false)} className="btn bg-navy-500 text-white">
-                <WhatsappLogo weight="fill" className="h-5 w-5" /> Agendar pelo WhatsApp
-              </WhatsAppLink>
-              <PhoneLink location="menu_mobile" onClick={() => setOpen(false)} className="btn nums border border-navy-500/40 text-navy-500">
-                <Phone weight="fill" className="h-[18px] w-[18px]" /> Ligar {CLINIC.phoneDisplay}
-              </PhoneLink>
-            </div>
+        <div ref={menuRef} id="menu-mobile" className="invisible fixed inset-x-0 bottom-0 top-16 flex flex-col overflow-y-auto bg-white xl:hidden" data-lenis-prevent>
+          <ul className={`${CONTAINER} w-full`}>
+            {NAV_LINKS.map((l) => (
+              <li key={l.href} className="overflow-hidden border-b border-rule">
+                <a href={l.href} data-menu-item onClick={() => setOpen(false)} className="flex min-h-[60px] items-center text-[1.2rem] font-medium text-navy-500">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div data-menu-item className={`${CONTAINER} mt-auto grid w-full gap-3 pb-8 pt-8`}>
+            <p className="nums text-[0.95rem] text-ink-muted">
+              {CLINIC.address.street}, Centro, {CLINIC.address.city}
+              <br />
+              Seg. a sex.: 08h às 12h e 14h às 16h. Sáb.: 08h às 11h
+            </p>
+            <WhatsAppLink location="menu_mobile" onClick={() => setOpen(false)} className="btn bg-navy-500 text-white">
+              <WhatsappLogo weight="fill" className="h-5 w-5" /> Agendar pelo WhatsApp
+            </WhatsAppLink>
+            <PhoneLink location="menu_mobile" onClick={() => setOpen(false)} className="btn nums border border-navy-500/40 text-navy-500">
+              <Phone weight="fill" className="h-[18px] w-[18px]" /> Ligar {CLINIC.phoneDisplay}
+            </PhoneLink>
           </div>
-        )}
+        </div>
       </header>
     </>
   );
@@ -128,7 +166,7 @@ export function StatusLine({ className }: { className?: string }) {
   const s = clinicStatus(now);
   return (
     <span className={`nums inline-flex items-center gap-2 ${className ?? ""}`}>
-      <span aria-hidden className={`h-2 w-2 shrink-0 rounded-full ${s.open ? "bg-[#1E8E4E]" : "bg-red-500"}`} />
+      <span aria-hidden className={`h-2 w-2 shrink-0 rounded-full ${s.open ? "pulse bg-[#1E8E4E]" : "bg-red-500"}`} />
       {s.text}
     </span>
   );
@@ -221,7 +259,7 @@ export function CookieNotice() {
 
   if (!open) return null;
   return (
-    <div ref={ref} role="region" aria-label="Aviso de cookies" className="fixed inset-x-0 bottom-0 z-[45] border-t border-rule bg-white">
+    <div ref={ref} role="region" aria-label="Aviso de cookies" className="slide-up fixed inset-x-0 bottom-0 z-[45] border-t border-rule bg-white shadow-[0_-10px_30px_-18px_rgba(23,33,97,0.35)]">
       <div className={`${CONTAINER} flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3 text-[0.88rem]`}>
         <p className="min-w-0 flex-1 leading-snug text-ink-muted">
           Este site só usa cookies de medição com a sua permissão.{" "}

@@ -108,32 +108,11 @@
   }
 }
 
-/* Único movimento de entrada do site: o topo aparece em sequência curta ao carregar. */
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.rise {
-  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: var(--d, 0s);
-}
-@media (prefers-reduced-motion: reduce) {
-  .rise {
-    animation: none;
-  }
-}
-
-/* Resposta das perguntas: abre e fecha pela altura da linha da grade. */
+/* Resposta das perguntas: abre pela altura da linha da grade; o texto desce e aparece logo depois. */
 .collapse-row {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.28s ease;
+  transition: grid-template-rows 0.5s cubic-bezier(0.65, 0, 0.35, 1);
 }
 .collapse-row[data-open="true"] {
   grid-template-rows: 1fr;
@@ -142,10 +121,46 @@
   overflow: hidden;
   min-height: 0;
 }
-@media (prefers-reduced-motion: reduce) {
-  .collapse-row {
-    transition: none;
-  }
+.collapse-row > div > * {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.collapse-row[data-open="true"] > div > * {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.12s;
+}
+
+/* Ícone mais/menos: o traço vertical gira e deita. */
+.pm {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.pm::before,
+.pm::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.pm::after {
+  transform: rotate(90deg);
+}
+[aria-expanded="true"] .pm {
+  transform: rotate(180deg);
+}
+[aria-expanded="true"] .pm::after {
+  transform: rotate(0deg);
 }
 
 /* Com o aviso de cookies aberto no celular, a barra de contato sobe para não ficar por baixo dele. */
@@ -153,4 +168,250 @@
   html[data-cookie="open"] .wa-bar {
     bottom: var(--cookie-h, 0px);
   }
+}
+
+/* ───────────────────────── Movimento (ver src/lib/motion.ts) ───────────────────────── */
+
+/* Lenis: rolagem suave */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+html.lenis {
+  scroll-behavior: auto;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Estados iniciais, só com html.motion (sem JavaScript o site aparece inteiro). */
+html.motion [data-reveal],
+html.motion [data-hero],
+html.motion [data-stagger] > * {
+  visibility: hidden;
+}
+html.motion [data-draw] {
+  --draw: 0;
+}
+html.motion [data-scan] {
+  clip-path: inset(0% 0% 100% 0%);
+}
+
+/* Títulos linha a linha: cada linha numa máscara, com folga para acentos e descendentes. */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.08em 0 0.14em;
+  margin: -0.08em 0 -0.14em;
+}
+
+/* Fios que se desenham. `--line` muda nos blocos escuros; "strong" é o fio azul de abertura de tabela. */
+.on-dark {
+  --line: rgba(255, 255, 255, 0.2);
+  --line-strong: rgba(255, 255, 255, 0.55);
+}
+[data-draw] {
+  position: relative;
+}
+[data-draw]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--line, #d7dce6);
+  transform-origin: left center;
+  transform: scaleX(var(--draw, 1));
+  pointer-events: none;
+}
+[data-draw="top"]::after,
+[data-draw="strong"]::after {
+  top: 0;
+  bottom: auto;
+}
+[data-draw="strong"]::after {
+  background: var(--line-strong, #172161);
+}
+
+/* Faixa de luz da varredura das fotos: uma linha azul na frente do corte e um brilho que vem atrás dela. */
+.scan-line {
+  --scan: 74, 91, 166;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 2;
+  height: 46%;
+  transform: translateY(-100%);
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(var(--scan), 0), rgba(var(--scan), 0.22) 70%, rgba(var(--scan), 0.42));
+  mix-blend-mode: multiply;
+}
+.scan-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgb(var(--scan));
+  box-shadow: 0 -4px 14px 1px rgba(var(--scan), 0.55);
+}
+.on-dark .scan-line {
+  --scan: 221, 227, 244;
+  mix-blend-mode: screen;
+}
+
+/* Botões: o texto rola para cima e a cópia entra por baixo. */
+.roll {
+  display: inline-grid;
+  overflow: hidden;
+  padding: 0.12em 0;
+  margin: -0.12em 0;
+}
+.roll > span {
+  grid-area: 1 / 1;
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.roll > span + span {
+  transform: translateY(110%);
+}
+@media (hover: hover) {
+  .btn:hover .roll > span:first-child {
+    transform: translateY(-110%);
+  }
+  .btn:hover .roll > span + span {
+    transform: none;
+  }
+}
+.btn svg {
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+@media (hover: hover) {
+  .btn:hover svg {
+    transform: rotate(-12deg) scale(1.08);
+  }
+}
+
+/* Cabeçalho: some ao descer, volta ao subir, ganha sombra fora do topo. */
+[data-header] {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+[data-header][data-hidden="true"] {
+  transform: translateY(-100%);
+}
+[data-header][data-scrolled="true"] {
+  box-shadow: 0 10px 30px -18px rgba(23, 33, 97, 0.35);
+}
+
+/* Links do menu: traço que entra pela esquerda; fica no link da seção atual. */
+.nav-link .u {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.55rem;
+  height: 1.5px;
+  background: #172161;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.nav-link:hover .u,
+.nav-link[data-active="true"] .u {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+.nav-link[data-active="true"] {
+  color: #172161;
+}
+
+/* Linhas da tabela de exames: fundo que corre da esquerda no hover, nome desliza de leve. */
+.row-hover {
+  isolation: isolate;
+}
+.row-hover::before {
+  content: "";
+  position: absolute;
+  inset: 0 -1rem;
+  z-index: -1;
+  border-radius: 4px;
+  background: #f3f5f8;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.row-hover h3 {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .row-hover:hover::before {
+    transform: scaleX(1);
+  }
+  .row-hover:hover h3 {
+    transform: translateX(6px);
+  }
+}
+
+/* Como agendar: número acende quando o passo chega ao meio da tela. */
+.step-num {
+  transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.step.is-active .step-num {
+  background: #172161;
+  border-color: #172161;
+  color: #fff;
+  transform: scale(1.08);
+}
+html:not(.motion) .step-num {
+  background: #172161;
+  border-color: #172161;
+  color: #fff;
+}
+
+/* Ponto "em horário de atendimento": pulso suave. */
+.pulse {
+  position: relative;
+}
+.pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: inherit;
+  animation: pulse 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+@keyframes pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+/* Aviso de cookies e barra do celular entram deslizando. */
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+.slide-up {
+  animation: slide-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Link de texto: a seta avança no hover. */
+.text-link svg {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.text-link:hover svg {
+  transform: translateX(4px);
 }

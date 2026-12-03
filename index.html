@@ -24,6 +24,24 @@
     <link rel="preload" as="image" href="%BASE_URL%images/tecnica-radiografia-1200.webp" imagesrcset="%BASE_URL%images/tecnica-radiografia-640.webp 640w, %BASE_URL%images/tecnica-radiografia-1200.webp 1200w, %BASE_URL%images/tecnica-radiografia-1600.webp 1600w" imagesizes="(min-width: 1024px) 470px, 92vw" fetchpriority="high" />
     <link rel="preload" as="image" type="image/svg+xml" href="%BASE_URL%logo-cavalcante.svg" />
 
+    <!--
+      Movimento (src/lib/motion.ts). RESPECT_REDUCED_MOTION = false: todo mundo vê o movimento completo,
+      como na Crescer e na Dra. Bianca (muitos PCs com Windows dizem "reduzir movimento" só porque os
+      efeitos de animação do sistema estão desligados). Com true, quem pede menos movimento vê o site parado.
+      Se o JavaScript não rodar em 4 s, a classe sai e tudo aparece.
+    -->
+    <script>
+      (function () {
+        var RESPECT_REDUCED_MOTION = false;
+        var d = document.documentElement;
+        if (RESPECT_REDUCED_MOTION && window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        d.classList.add("motion");
+        setTimeout(function () {
+          if (!window.__cavMotion) d.classList.remove("motion");
+        }, 4000);
+      })();
+    </script>
+
     <!-- SEO local -->
     <meta name="geo.region" content="BR-SP" />
     <meta name="geo.placename" content="Cotia" />
