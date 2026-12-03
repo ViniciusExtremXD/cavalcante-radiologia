@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página não encontrada | Cavalcante Radiologia</title>
+  <meta name="robots" content="noindex">
+  <style>
+    :root { --navy:#172161; --ink:#151a30; --soft:#48506e; --paper:#f5f7fb; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:radial-gradient(900px 600px at 85% 0%, #ffffff, transparent 65%), var(--paper); line-height:1.6; }
+    main { max-width:520px; text-align:center; }
+    .mark { height:auto; width:240px; max-width:80%; margin-bottom:32px; }
+    h1 { font-family: Georgia, serif; font-weight:700; color:var(--navy); font-size:clamp(2rem,6vw,3rem); line-height:1.1; margin:0 0 12px; }
+    p { margin:0 0 28px; color:var(--soft); font-size:1.05rem; }
+    a.btn { display:inline-flex; align-items:center; height:52px; padding:0 28px; border-radius:999px; background:var(--navy); color:#fff; font-weight:600; text-decoration:none; }
+    a.btn:hover { background:#0c133b; }
+    a:focus-visible { outline:2px solid var(--navy); outline-offset:3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="mark" id="logo" src="logo-cavalcante.svg" alt="Cavalcante Radiologia" width="834" height="225">
+    <h1>Essa página <em>não existe</em>.</h1>
+    <p>O endereço pode ter mudado ou ter sido digitado errado. Vamos voltar ao início?</p>
+    <a class="btn" id="home" href="/">Voltar ao site</a>
+  </main>
+  <script>
+    // Na prévia do GitHub Pages o site mora em /cavalcante-radiologia/; no domínio próprio, na raiz.
+    var base = location.pathname.indexOf("/cavalcante-radiologia/") === 0 ? "/cavalcante-radiologia/" : "/";
+    document.getElementById("home").href = base;
+    document.getElementById("logo").src = base + "logo-cavalcante.svg";
+    var icon = document.createElement("link"); icon.rel = "icon"; icon.type = "image/png"; icon.href = base + "favicon-48.png"; document.head.appendChild(icon);
+  </script>
+</body>
+</html>
