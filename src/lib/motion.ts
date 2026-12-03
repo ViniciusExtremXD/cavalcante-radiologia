@@ -110,7 +110,7 @@ function scan(wrap: HTMLElement) {
   line.className = "scan-line";
   line.setAttribute("aria-hidden", "true");
   wrap.appendChild(line);
-  const base = img?.hasAttribute("data-parallax") ? 1.1 : 1;
+  const base = img?.hasAttribute("data-parallax") || img?.closest("[data-hscroll-track]") ? 1.12 : 1;
   const tl = gsap.timeline();
   tl.fromTo(wrap, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.35, ease: "power2.inOut" }, 0)
     .fromTo(line, { top: "0%" }, { top: "100%", duration: 1.35, ease: "power2.inOut" }, 0)
@@ -143,12 +143,26 @@ function reveals() {
     ScrollTrigger.create({ trigger: el, start: "top 88%", once: true, onEnter: () => revealLines(el) });
   });
 
-  gsap.utils.toArray<HTMLElement>('[data-reveal]:not([data-reveal="lines"])').filter(outsideHero).forEach((el) => {
+  gsap.utils.toArray<HTMLElement>('[data-reveal]:not([data-reveal="lines"]):not([data-reveal="chars"])').filter(outsideHero).forEach((el) => {
     gsap.fromTo(
       el,
       { autoAlpha: 0, y: 26 },
       { autoAlpha: 1, y: 0, duration: 1, ease: "power3.out", delay: Number(el.dataset.delay || 0), scrollTrigger: { trigger: el, start: "top 90%", once: true } },
     );
+  });
+
+  // Número gigante: caractere a caractere, por baixo de uma máscara.
+  gsap.utils.toArray<HTMLElement>('[data-reveal="chars"]').forEach((el) => {
+    ScrollTrigger.create({
+      trigger: el,
+      start: "top 92%",
+      once: true,
+      onEnter: () => {
+        const split = SplitText.create(el, { type: "chars" });
+        gsap.set(el, { autoAlpha: 1 });
+        gsap.from(split.chars, { yPercent: 115, duration: 1, stagger: 0.035, ease: EASE_LINE, onComplete: () => split.revert() });
+      },
+    });
   });
 
   gsap.utils.toArray<HTMLElement>("[data-stagger]").filter(outsideHero).forEach((el) => {
@@ -238,6 +252,55 @@ function sections() {
   });
 }
 
+/*
+ * Densitometria: a cena fica presa enquanto a linha do scanner desce. Acima da linha, a foto;
+ * abaixo, a radiografia. O marcador acompanha a linha com a porcentagem da varredura.
+ */
+function xray() {
+  gsap.utils.toArray<HTMLElement>("[data-xray]").forEach((scene) => {
+    const film = scene.querySelector("[data-xray-film]");
+    const line = scene.querySelector("[data-xray-line]");
+    const base = scene.querySelector("[data-xray-base]");
+    const readout = scene.querySelector("[data-xray-readout]");
+    const tl = gsap.timeline({
+      scrollTrigger: { trigger: scene, start: "top top", end: "+=110%", pin: true, scrub: 0.6, anticipatePin: 1 },
+      onUpdate: () => {
+        if (readout) readout.textContent = `${Math.round(tl.progress() * 100)}%`;
+      },
+    });
+    tl.fromTo(film, { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(100% 0% 0% 0%)", ease: "none", duration: 1 }, 0)
+      .fromTo(line, { top: "0%" }, { top: "100%", ease: "none", duration: 1 }, 0)
+      .fromTo(base, { scale: 1.14 }, { scale: 1, ease: "none", duration: 1 }, 0)
+      .to(line, { autoAlpha: 0, duration: 0.06 }, 0.94);
+  });
+}
+
+/* A clínica: no desktop, a seção fica presa e as fotos passam na horizontal; cada uma desliza dentro da moldura. */
+function gallery(mm: gsap.MatchMedia) {
+  mm.add("(min-width: 1024px)", () => {
+    gsap.utils.toArray<HTMLElement>("[data-hscroll]").forEach((wrap) => {
+      const track = wrap.querySelector<HTMLElement>("[data-hscroll-track]");
+      if (!track) return;
+      const bar = wrap.querySelector("[data-hscroll-bar]");
+      // Percurso: tudo o que passa da tela, mais a margem da direita (o navegador não soma o recuo final).
+      const distance = () => Math.max(0, track.scrollWidth - track.clientWidth + parseFloat(getComputedStyle(track).paddingLeft || "0"));
+      const move = gsap.to(track, {
+        x: () => -distance(),
+        ease: "none",
+        scrollTrigger: { trigger: wrap, start: "top top", end: () => `+=${distance()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 },
+      });
+      if (bar) gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: { trigger: wrap, start: "top top", end: () => `+=${distance()}`, scrub: 0.6, invalidateOnRefresh: true } });
+      track.querySelectorAll<HTMLElement>("img").forEach((img) => {
+        gsap.fromTo(
+          img,
+          { xPercent: -5 },
+          { xPercent: 5, ease: "none", scrollTrigger: { trigger: img.parentElement, containerAnimation: move, start: "left right", end: "right left", scrub: true } },
+        );
+      });
+    });
+  });
+}
+
 /* Botões que acompanham o cursor de leve. Só com mouse (no toque não faz sentido). */
 function magnetic() {
   const mm = gsap.matchMedia();
@@ -300,6 +363,8 @@ export function initMotion(): () => void {
     if (!alive) return;
     ctx.add(() => {
       hero();
+      xray();
+      gallery(mm);
       reveals();
       sections();
     });

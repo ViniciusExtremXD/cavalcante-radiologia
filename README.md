@@ -37,7 +37,7 @@ public/logo-cavalcante*.svg, simbolo.svg   logo vetorizado (versão para fundo c
 - **Direção:** site institucional sóbrio, organizado como uma ficha: uma régua de 12 colunas (título em 4, conteúdo em 8), fios finos, tabelas e listas no lugar de cartões. Sem palavra em destaque nos títulos, sem rótulo em caixa-alta, sem pílulas, sombras, degradês ou fotos sobrepostas.
 - **Cores, tiradas dos flyers e do folder da clínica:** azul do logo `#172161` e vermelho do trifólio `#DC1832` (só no logo e no marcador "hoje"). Fundo branco, faixas em cinza frio `#F3F5F8`, fios `#D7DCE6`. Derivados: `#111A4E` (bloco da densitometria e faixa de serviço) e `#0C133B` (rodapé).
 - **Ritmo dos blocos:** branco (topo) → cinza (ficha: horário de hoje, endereço, telefone, convênio) → branco (exames, em tabela) → azul-escuro (densitometria, único bloco escuro do miolo) → cinza (convênio e empresas) → branco (a clínica) → cinza (como agendar) → branco (dúvidas) → cinza (endereço, horário e contato) → azul mais fundo (rodapé).
-- **Fonte:** Fira Sans (humanista, algarismos claros para telefone e horário) em tudo, peso 500 nos títulos; Fira Sans Condensed só nos rótulos pequenos. Texto de 17 px no celular e 18 px no desktop. O logo é a única serifa da página.
+- **Fonte:** Fira Sans (humanista, algarismos claros para telefone e horário) em tudo, peso 500 nos títulos, em escala grande (topo até 5,6rem, seções até 3,2rem); Fira Sans Condensed só nos rótulos pequenos. Texto de 17 px no celular e 18 px no desktop. O logo é a única serifa da página.
 - **Logo:** vetorizado a partir do arquivo embutido no folder (`Folder densitometria corporal.pdf`, 834×225 px com transparência). Nunca redesenhado: cabeçalho, rodapé, 404 e política usam o arquivo.
 - **Fotos:** retângulos de canto discreto (4 px), sem moldura nem efeito. Na seção da clínica, as três ficam lado a lado na mesma altura.
 - **Horário de hoje:** o site calcula no navegador (fuso de Brasília) o horário do dia e se está "em horário de atendimento". Não conhece feriados, por isso não diz "aberto".
@@ -49,7 +49,9 @@ Tudo em `src/lib/motion.ts` (GSAP + ScrollTrigger + SplitText, rolagem suave com
 - **Assinatura: varredura.** As fotos abrem de cima para baixo atrás de uma linha de luz, como o braço do densitômetro passando sobre a mesa, e assentam de um zoom leve. Depois deslizam dentro da moldura na rolagem (parallax), em velocidades diferentes.
 - **Entrada do topo:** título linha a linha por baixo de uma máscara, foto com a varredura, texto, botões e a ficha em cascata.
 - **Títulos de seção** entram linha a linha; listas e tabelas em cascata com os fios se desenhando da esquerda para a direita.
-- **Densitometria:** o bloco azul abre até as bordas da tela conforme chega.
+- **Densitometria (momento principal):** o bloco azul abre até as bordas da tela e a cena fica presa à rolagem: a sala aparece como radiografia (a própria foto em negativo, tingida de azul) e a linha do scanner desce revelando a foto, com a porcentagem da varredura ao lado.
+- **A clínica:** no desktop, a seção fica presa e as fotos passam na horizontal com a rolagem, com barra de progresso; no celular, a galeria é arrastada com o dedo.
+- **Fechamento:** o telefone em tamanho de cartaz no rodapé, entrando caractere a caractere; toque para ligar.
 - **Como agendar:** linha do tempo; cada número acende ao chegar no meio da tela e a linha até o próximo se preenche com a rolagem.
 - **Cabeçalho** some ao descer e volta ao subir; o link da seção atual fica marcado; barra fina de progresso no topo.
 - **Microinterações:** texto dos botões rola no hover, botões principais acompanham o cursor de leve (só mouse), fundo que corre nas linhas da tabela de exames, mais/menos que gira nas dúvidas, menu do celular em cortina.

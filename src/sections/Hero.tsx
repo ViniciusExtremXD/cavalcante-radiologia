@@ -14,15 +14,15 @@ const FACTS = ["Raio-X com laudo médico", "Adulto e infantil", `Convênio ${CLI
 export function Hero() {
   return (
     <section id="topo" className="bg-white">
-      <div className={`${CONTAINER} grid gap-y-9 pb-10 pt-8 sm:pt-12 lg:grid-cols-12 lg:items-center lg:gap-x-12 lg:pb-16 lg:pt-14`}>
+      <div className={`${CONTAINER} grid gap-y-9 pb-10 pt-9 sm:pt-14 lg:min-h-[calc(100svh-10rem)] lg:grid-cols-12 lg:items-center lg:gap-x-12 lg:pb-16 lg:pt-12`}>
         <div className="lg:col-span-7">
-          <h1 data-hero="title" className="h1 max-w-[13.5em] text-balance text-navy-500">
+          <h1 data-hero="title" className="h1 text-balance text-navy-500">
             Raio-X, densitometria e mamografia em Cotia
           </h1>
-          <p data-hero="item" className="mt-5 max-w-[34rem] text-pretty text-[1.06rem] text-ink-muted lg:mt-6">
+          <p data-hero="item" className="mt-6 max-w-[34rem] text-pretty text-[1.08rem] text-ink-muted lg:mt-8 lg:text-[1.15rem]">
             Raio-X digital com laudo médico, densitometria óssea e corporal e mamografia digital. Exames com hora marcada, no Centro de Cotia.
           </p>
-          <div data-hero="item" className="mt-7 flex flex-wrap items-center gap-3">
+          <div data-hero="item" className="mt-8 flex flex-wrap items-center gap-3">
             <PrimaryCta location="hero">Agendar pelo WhatsApp</PrimaryCta>
             <PhoneCta location="hero" />
           </div>

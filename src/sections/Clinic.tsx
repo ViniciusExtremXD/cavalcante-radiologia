@@ -1,3 +1,4 @@
+import type { Photo } from "../data/site";
 import { CONTAINER, Picture } from "../components/ui";
 
 /* Fatos do flyer de serviços, sem adjetivo. */
@@ -8,62 +9,62 @@ const FACTS = [
   { k: "Região", v: "Cotia e região" },
 ];
 
+const GALLERY: { name: Photo; wide?: boolean; alt: string; caption: string; position?: string }[] = [
+  { name: "atendimento", alt: "Profissional da Cavalcante Radiologia conversando com uma paciente na sala de densitometria", caption: "Conversa antes do exame", position: "50% 30%" },
+  { name: "sala-raio-x", wide: true, alt: "Sala de raio-X digital, com a mesa de exame e o equipamento", caption: "Sala de raio-X digital" },
+  { name: "densitometro", alt: "Equipamento de densitometria óssea e corporal", caption: "Equipamento de densitometria" },
+  { name: "densitometro-detalhe", alt: "Detalhe do painel do equipamento de densitometria durante um exame", caption: "Painel do densitômetro", position: "35% 42%" },
+];
+
 /*
- * Fotos reais da clínica, lado a lado na mesma altura, abrindo em sequência com a varredura e deslizando
- * em velocidades diferentes na rolagem. Título e frase vêm do material dela: "Na Cavalcante seu exame é feito
- * com conforto e segurança" (vídeo) e "Cuidar da sua saúde é a nossa prioridade!" (flyer).
+ * A clínica em fotos reais. No desktop, a seção fica presa e as fotos passam na horizontal conforme a
+ * rolagem (src/lib/motion.ts, gallery()); no celular, a galeria é arrastada com o dedo.
+ * Título e frase vêm do material da clínica: "Na Cavalcante seu exame é feito com conforto e segurança"
+ * (vídeo) e "Cuidar da sua saúde é a nossa prioridade!" (flyer).
  */
 export function Clinic() {
   return (
-    <section id="clinica" className="overflow-hidden bg-white py-16 sm:py-20 lg:py-28">
+    <section id="clinica" className="overflow-x-clip bg-white pb-16 pt-16 sm:pb-20 sm:pt-20 lg:pb-28 lg:pt-0">
+      <div data-hscroll className="lg:flex lg:h-[100svh] lg:flex-col lg:justify-center">
+        <div className={`${CONTAINER} w-full`}>
+          <div className="grid gap-y-4 lg:grid-cols-12 lg:items-end lg:gap-x-12">
+            <h2 data-reveal="lines" className="h2 text-balance text-navy-500 lg:col-span-7">
+              Seu exame feito com conforto e segurança
+            </h2>
+            <p data-reveal className="max-w-[30rem] text-pretty text-ink-muted lg:col-span-4 lg:col-start-9">
+              Cuidar da sua saúde é a nossa prioridade. Estas são as salas e os equipamentos em que os exames são feitos.
+            </p>
+          </div>
+        </div>
+
+        <div
+          data-hscroll-track
+          className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 sm:scroll-px-8 sm:px-8 lg:mt-12 lg:snap-none lg:gap-6 lg:overflow-visible lg:px-[max(2rem,calc((100vw-76rem)/2+2rem))]"
+        >
+          {GALLERY.map((g, i) => (
+            <figure key={g.name} className={`shrink-0 snap-start ${g.wide ? "w-[88vw] sm:w-[70vw]" : "w-[74vw] sm:w-[42vw]"} lg:w-auto`}>
+              <Picture
+                name={g.name}
+                scanDelay={i * 0.12}
+                sizes={g.wide ? "(min-width: 1024px) 1000px, 88vw" : "(min-width: 1024px) 460px, 74vw"}
+                alt={g.alt}
+                position={g.position}
+                className={`${g.wide ? "aspect-[16/9]" : "aspect-[4/5]"} w-full lg:h-[56svh] lg:w-auto`}
+              />
+              <figcaption className="mt-2.5 text-[0.86rem] leading-snug text-ink-muted">{g.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <div className={`${CONTAINER} mt-6 hidden w-full lg:block`}>
+          <div aria-hidden className="h-px w-full bg-rule">
+            <div data-hscroll-bar className="h-full w-full origin-left scale-x-0 bg-navy-500" />
+          </div>
+        </div>
+      </div>
+
       <div className={CONTAINER}>
-        <div className="grid gap-y-4 lg:grid-cols-12 lg:items-end lg:gap-x-12">
-          <h2 data-reveal="lines" className="h2 text-balance text-navy-500 lg:col-span-6">
-            Seu exame feito com conforto e segurança
-          </h2>
-          <p data-reveal className="max-w-[30rem] text-pretty text-ink-muted lg:col-span-5 lg:col-start-8">
-            Cuidar da sua saúde é a nossa prioridade. Estas são as salas e os equipamentos em que os exames são feitos.
-          </p>
-        </div>
-
-        {/* Proporções 4:5, 16:9 e 4:5: com essas larguras relativas, as três fotos ficam com a mesma altura. */}
-        <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 lg:mt-12 lg:grid-cols-[0.8fr_1.7778fr_0.8fr] lg:gap-x-6">
-          <figure>
-            <Picture
-              name="atendimento"
-              parallax={6}
-              scanDelay={0.12}
-              sizes="(min-width: 1024px) 270px, 46vw"
-              alt="Profissional da Cavalcante Radiologia conversando com uma paciente na sala de densitometria"
-              position="50% 30%"
-              className="aspect-[4/5] w-full"
-            />
-            <figcaption data-reveal className="mt-2.5 text-[0.86rem] leading-snug text-ink-muted">
-              Conversa antes do exame
-            </figcaption>
-          </figure>
-          <figure className="order-first col-span-2 lg:order-none lg:col-span-1">
-            <Picture name="sala-raio-x" parallax={3} sizes="(min-width: 1024px) 600px, 92vw" alt="Sala de raio-X digital, com a mesa de exame e o equipamento" className="aspect-[16/9] w-full" />
-            <figcaption data-reveal className="mt-2.5 text-[0.86rem] leading-snug text-ink-muted">
-              Sala de raio-X digital
-            </figcaption>
-          </figure>
-          <figure>
-            <Picture
-              name="densitometro"
-              parallax={6}
-              scanDelay={0.24}
-              sizes="(min-width: 1024px) 270px, 46vw"
-              alt="Equipamento de densitometria óssea e corporal"
-              className="aspect-[4/5] w-full"
-            />
-            <figcaption data-reveal className="mt-2.5 text-[0.86rem] leading-snug text-ink-muted">
-              Equipamento de densitometria
-            </figcaption>
-          </figure>
-        </div>
-
-        <dl data-draw="strong" data-stagger className="mt-10 grid sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
+        <dl data-draw="strong" data-stagger className="mt-10 grid sm:grid-cols-2 lg:mt-4 lg:grid-cols-4">
           {FACTS.map((f) => (
             <div key={f.k} className="border-b border-rule py-4 sm:pr-6 lg:border-b-0 lg:border-l lg:px-6 lg:py-5 lg:first:border-l-0 lg:first:pl-0">
               <dt className="label text-ink-muted">{f.k}</dt>
