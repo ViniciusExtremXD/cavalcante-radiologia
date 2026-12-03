@@ -5,6 +5,8 @@ import { CookieNotice, Header, MobileBar } from "./components/chrome";
 import { Hero } from "./sections/Hero";
 import { Exams } from "./sections/Exams";
 import { Densitometry } from "./sections/Densitometry";
+import { Mammography } from "./sections/Mammography";
+import { Panoramics } from "./sections/Panoramics";
 import { Coverage } from "./sections/Coverage";
 import { Clinic } from "./sections/Clinic";
 import { Steps } from "./sections/Steps";
@@ -43,6 +45,8 @@ export default function App() {
         <Hero />
         <Exams />
         <Densitometry />
+        <Mammography />
+        <Panoramics />
         <Coverage />
         <Clinic />
         <Steps />

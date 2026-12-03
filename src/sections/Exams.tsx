@@ -8,6 +8,9 @@ import { SECTION_GRID, SectionHead } from "../components/ui";
  * porque os textos são curtos e o público inclui gente que não vai sair clicando para descobrir.
  * As linhas entram em cascata com o fio se desenhando; no hover, o fundo corre da esquerda.
  */
+/* Rosa mais escuro no nome do exame (texto menor que o título do topo): contraste 5,9:1. */
+const TONE = { navy: "text-navy-500", red: "text-red-500", pink: "text-pink-600" } as const;
+
 export function Exams() {
   const cols = "lg:grid lg:grid-cols-[minmax(0,15.5rem)_minmax(0,1fr)_7.5rem] lg:gap-x-8";
   return (
@@ -30,7 +33,7 @@ export function Exams() {
           <ul data-draw="strong" data-stagger>
             {EXAMS.map((e) => (
               <li key={e.id} data-draw="" className={`row-hover py-6 lg:items-start ${cols}`}>
-                <h3 className="h3 text-navy-500">{e.name}</h3>
+                <h3 className={`h3 ${TONE[e.tone ?? "navy"]}`}>{e.name}</h3>
                 <div className="mt-2 lg:mt-0">
                   {e.text.map((t) => (
                     <p key={t} className="text-pretty text-[0.98rem] text-ink-muted">

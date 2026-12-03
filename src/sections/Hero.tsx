@@ -16,8 +16,10 @@ export function Hero() {
     <section id="topo" className="bg-white">
       <div className={`${CONTAINER} grid gap-y-9 pb-10 pt-9 sm:pt-14 lg:min-h-[calc(100svh-10rem)] lg:grid-cols-12 lg:items-center lg:gap-x-12 lg:pb-16 lg:pt-12`}>
         <div className="lg:col-span-7">
-          <h1 data-hero="title" className="h1 text-balance text-navy-500">
-            Raio-X, densitometria e mamografia em Cotia
+          {/* Cor por exame, pedido da clínica: raio-X azul, densitometria vermelho, mamografia rosa (paleta do material dela). */}
+          <h1 data-hero="title" className="h1 hero-title text-balance text-navy-500">
+            <span className="text-navy-500">Raio-X</span>, <span className="text-red-500">densitometria óssea e corporal</span> e{" "}
+            <span className="text-pink-500">mamografia digital</span> em Cotia
           </h1>
           <p data-hero="item" className="mt-6 max-w-[34rem] text-pretty text-[1.08rem] text-ink-muted lg:mt-8 lg:text-[1.15rem]">
             Raio-X digital com laudo médico, densitometria óssea e corporal e mamografia digital. Exames com hora marcada, no Centro de Cotia.

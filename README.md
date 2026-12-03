@@ -42,6 +42,12 @@ public/logo-cavalcante*.svg, simbolo.svg   logo vetorizado (versão para fundo c
 - **Fotos:** retângulos de canto discreto (4 px), sem moldura nem efeito. Na seção da clínica, as três ficam lado a lado na mesma altura.
 - **Horário de hoje:** o site calcula no navegador (fuso de Brasília) o horário do dia e se está "em horário de atendimento". Não conhece feriados, por isso não diz "aberto".
 
+### Pedidos da clínica em 03/12 (via Felipe)
+
+- Feito: nomes coloridos no topo (raio-X azul, densitometria vermelho, mamografia rosa, com "digital"), seção da mamografia em destaque, seção "Escanometria e RX panorâmicos" com a varredura na sala de raio-X e as imagens dos cards do catálogo (identificação de paciente removida). Preços dos cards não entraram.
+- Pendente: foto do mamógrafo (entra uma `XrayScene` no topo de `Mammography.tsx`); imagem do panorâmico de coluna em resolução maior (o card só tinha 206 px).
+- A confirmar (Res. CFM 2.336/2023): "único na cidade", "moderníssimo" e "maior acurácia" ficaram fora do texto da mamografia.
+
 ## Movimento
 
 Tudo em `src/lib/motion.ts` (GSAP + ScrollTrigger + SplitText, rolagem suave com Lenis). A marcação declara o movimento com atributos (`data-reveal`, `data-stagger`, `data-draw`, `data-scan`, `data-parallax`, `data-expand`, `data-step`, `data-magnetic`); a lista completa está no topo do arquivo.

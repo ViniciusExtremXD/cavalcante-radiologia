@@ -1,4 +1,5 @@
-import { APPLICATIONS, DENSITOMETRY, photo } from "../data/site";
+import { APPLICATIONS, DENSITOMETRY } from "../data/site";
+import { XrayScene } from "../components/xray";
 import { PhoneCta, PrimaryCta } from "../components/cta";
 import { CONTAINER } from "../components/ui";
 
@@ -8,46 +9,17 @@ import { CONTAINER } from "../components/ui";
  * Depois, os dois exames lado a lado, sem abas: quem chega com um pedido médico compara os dois de uma vez.
  * Textos do folder de densitometria.
  */
-const ROOM = photo("sala-densitometria");
-
 export function Densitometry() {
   const c = DENSITOMETRY.corporal;
   const o = DENSITOMETRY.ossea;
   return (
     <section id="densitometria" data-expand className="on-dark bg-navy-600 pb-16 text-white sm:pb-20 lg:pb-28">
-      <div>
-        <div data-xray className="relative h-[100svh] min-h-[560px] overflow-hidden bg-navy-700">
-          <img
-            data-xray-base
-            src={ROOM.src}
-            srcSet={ROOM.srcSet}
-            sizes="100vw"
-            width={ROOM.width}
-            height={ROOM.height}
-            alt="Sala de densitometria da Cavalcante Radiologia, com o equipamento e um painel de paisagem na parede"
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-0 h-full w-full object-cover object-[50%_62%]"
-          />
-          {/* A mesma foto em radiografia, por cima; a varredura recorta de cima para baixo. */}
-          <div data-xray-film aria-hidden className="absolute inset-0">
-            <img src={ROOM.src} srcSet={ROOM.srcSet} sizes="100vw" alt="" loading="lazy" decoding="async" className="xray-img absolute inset-0 h-full w-full object-cover object-[50%_62%]" />
-            <div className="absolute inset-0 bg-navy-300 mix-blend-color" />
-          </div>
-          <div data-xray-line aria-hidden className="xray-line">
-            <span className={`${CONTAINER} label nums relative block -translate-y-[calc(100%+0.6rem)] text-right text-white`}>
-              Varredura <span data-xray-readout>0%</span>
-            </span>
-          </div>
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-700 via-navy-700/35 to-transparent" />
-
-          <div className={`${CONTAINER} relative flex h-full flex-col justify-end pb-28 md:pb-16 lg:pb-20`}>
-            <h2 data-reveal="lines" className="h1 max-w-[11em] text-balance text-white">
-              Densitometria óssea e corporal
-            </h2>
-          </div>
-        </div>
-      </div>
+      <XrayScene
+        name="sala-densitometria"
+        alt="Sala de densitometria da Cavalcante Radiologia, com o equipamento e um painel de paisagem na parede"
+        title="Densitometria óssea e corporal"
+        position="50% 62%"
+      />
 
       <div className={CONTAINER}>
         <div className="grid gap-y-8 pt-12 lg:grid-cols-12 lg:items-end lg:gap-x-12 lg:pt-16">

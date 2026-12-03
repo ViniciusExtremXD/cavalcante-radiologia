@@ -179,7 +179,9 @@ export function trackLead(channel: LeadChannel, location: string) {
 export const NAV_LINKS = [
   { href: "#exames", label: "Exames" },
   { href: "#densitometria", label: "Densitometria" },
-  { href: "#convenio", label: "Convênio e empresas" },
+  { href: "#mamografia", label: "Mamografia" },
+  { href: "#panoramicos", label: "Panorâmicos" },
+  { href: "#convenio", label: "Convênio" },
   { href: "#clinica", label: "A clínica" },
   { href: "#duvidas", label: "Dúvidas" },
   { href: "#contato", label: "Contato" },
@@ -196,6 +198,8 @@ export type Exam = {
   /* Coberto pelo convênio Saúde Caixa (flyer "Divulgação convênio") */
   insured?: boolean;
   more?: { href: string; label: string };
+  /* Cor do nome (pedido da clínica: raio-X azul, densitometria vermelho, mamografia rosa). */
+  tone?: "navy" | "red" | "pink";
 };
 
 export const EXAMS: Exam[] = [
@@ -203,12 +207,14 @@ export const EXAMS: Exam[] = [
     id: "raio-x",
     name: "Raio-X digital",
     short: "com laudo médico",
+    tone: "navy",
     text: ["Raio-X digital com laudo médico, para todas as especialidades médicas. Atendimento adulto e infantil."],
     insured: true,
   },
   {
     id: "densitometria-ossea",
     name: "Densitometria óssea",
+    tone: "red",
     short: "saúde dos ossos",
     text: ["Exame para avaliar a saúde dos seus ossos e ajudar no diagnóstico precoce de condições como a osteoporose."],
     insured: true,
@@ -217,6 +223,7 @@ export const EXAMS: Exam[] = [
   {
     id: "densitometria-corporal",
     name: "Densitometria corporal",
+    tone: "red",
     short: "composição corporal",
     text: ["Exame de alta precisão que avalia a sua composição corporal em detalhes: gordura, massa magra e muscular e densidade óssea."],
     insured: true,
@@ -225,9 +232,11 @@ export const EXAMS: Exam[] = [
   {
     id: "mamografia",
     name: "Mamografia digital",
-    short: "com hora marcada",
-    text: ["Mamografia digital, feita com hora marcada. Na hora de agendar, a equipe passa as orientações para o dia do exame."],
+    short: "novo na clínica",
+    tone: "pink",
+    text: ["Serviço novo na Cavalcante, com equipamento digital. Na hora de agendar, a equipe passa as orientações para o dia do exame."],
     insured: true,
+    more: { href: "#mamografia", label: "Como é o exame" },
   },
   {
     id: "ocupacional",
@@ -238,9 +247,44 @@ export const EXAMS: Exam[] = [
   },
   {
     id: "escanometria",
-    name: "Escanometria e raio-X panorâmico",
+    name: "Escanometria e RX panorâmicos",
     short: "coluna e membros inferiores",
-    text: ["Escanometria digital, que mede a diferença de comprimento entre os membros inferiores, e raio-X panorâmico de coluna e de membros inferiores."],
+    text: ["Escanometria, RX panorâmico para coluna (escoliose) e panorâmico de membros inferiores."],
+    more: { href: "#panoramicos", label: "Para que serve cada um" },
+  },
+];
+
+/* ───────────────────────── Mamografia (mensagem da clínica, 03/12/2026) ─────────────────────────
+ * Fora por ora, até confirmar com a clínica e à luz da Res. CFM 2.336/2023: "único na cidade" (exclusividade),
+ * "moderníssimo" e "maior acurácia" (superlativo e promessa de resultado). Ver README.
+ */
+export const MAMMOGRAPHY = {
+  lead: "A mamografia é um serviço novo na Cavalcante, feito em equipamento digital, com hora marcada, aqui no Centro de Cotia.",
+  points: [
+    { title: "Imagem digital", text: "A imagem sai na hora, em alta definição, e o médico pode ampliar e ajustar o contraste ao analisar cada detalhe." },
+    { title: "Atendimento acolhedor", text: "A equipe explica cada etapa antes de começar e faz o posicionamento com cuidado, para o exame ser o mais tranquilo possível." },
+    { title: "Rápido e com hora marcada", text: "Você chega no horário combinado e recebe as orientações para o dia do exame já no agendamento." },
+    { title: `Convênio ${CLINIC.insurance}`, text: "A mamografia digital está entre os exames cobertos pelo convênio." },
+  ],
+};
+
+/* ───────────────────────── Panorâmicos e escanometria ───────────────────────── */
+/* Nomes e imagens dos cards do catálogo da clínica (WhatsApp, 03/12/2026); identificação de paciente removida das imagens. */
+export const PANORAMICS = [
+  {
+    name: "Escanometria (escanograma)",
+    text: "Mede a diferença de comprimento entre as pernas (membros inferiores), com uma régua milimetrada na própria imagem.",
+    image: { file: "exame-escanometria.webp", width: 408, height: 870, alt: "Exemplo de escanometria: radiografia dos membros inferiores, do quadril aos pés, com régua milimetrada ao centro" },
+  },
+  {
+    name: "RX panorâmico de coluna (escoliose)",
+    text: "Mostra a coluna vertebral inteira para avaliar a estrutura óssea. É um exame importante no diagnóstico da escoliose e de outras alterações da coluna.",
+    image: { file: "exame-panoramico-coluna.webp", width: 268, height: 412, alt: "Exemplo de raio-X panorâmico da coluna vertebral inteira, de frente e de perfil" },
+  },
+  {
+    name: "Panorâmico de membros inferiores",
+    text: "Mostra as pernas inteiras, do quadril aos pés, em uma única imagem, para avaliar o alinhamento.",
+    image: { file: "exame-panoramico-mmii.webp", width: 313, height: 974, alt: "Exemplo de raio-X panorâmico dos membros inferiores, do quadril aos pés" },
   },
 ];
 

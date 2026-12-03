@@ -23,6 +23,8 @@ export default {
           700: "#0C133B",
         },
         red: { 500: "#DC1832" },
+        /* Rosa do flyer da mamografia/convênio: #D91267 só em texto grande (4,3:1); #B80F57 em texto normal (5,9:1). */
+        pink: { 50: "#FEF3F8", 100: "#FEEAF3", 200: "#FDD1E7", 500: "#D91267", 600: "#B80F57" },
         ink: { DEFAULT: "#1A1F33", muted: "#565D73" },
       },
       fontFamily: {
