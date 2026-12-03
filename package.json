@@ -13,11 +13,9 @@
     "qa": "node scripts/qa-shots.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/bodoni-moda": "^5.2.0",
-    "@fontsource/open-sauce-one": "^5.2.0",
+    "@fontsource/fira-sans": "^5.3.0",
+    "@fontsource/fira-sans-condensed": "^5.3.0",
     "@phosphor-icons/react": "^2.1.10",
-    "framer-motion": "^11.18.2",
-    "lenis": "^1.1.20",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

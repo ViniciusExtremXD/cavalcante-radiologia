@@ -1,12 +1,10 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-// Títulos: Bodoni Moda com os eixos de peso e tamanho óptico (romano e itálico).
-import "@fontsource-variable/bodoni-moda/opsz.css";
-import "@fontsource-variable/bodoni-moda/opsz-italic.css";
-// Texto: Open Sauce One, a fonte do folder impresso da clínica.
-import "@fontsource/open-sauce-one/latin-400.css";
-import "@fontsource/open-sauce-one/latin-500.css";
-import "@fontsource/open-sauce-one/latin-600.css";
+// Fira Sans para tudo; a condensada só nos rótulos pequenos.
+import "@fontsource/fira-sans/latin-400.css";
+import "@fontsource/fira-sans/latin-500.css";
+import "@fontsource/fira-sans/latin-600.css";
+import "@fontsource/fira-sans-condensed/latin-500.css";
 import "./styles.css";
 import App from "./App";
 import { captureAttribution } from "./lib/attribution";

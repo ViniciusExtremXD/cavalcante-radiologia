@@ -1,36 +1,31 @@
 import { STEPS, noBreakPhone } from "../data/site";
-import { CurveTop, Kicker, Reveal, SplitWords } from "../components/motion";
 import { PhoneCta, PrimaryCta } from "../components/cta";
+import { SECTION_GRID, SectionHead } from "../components/ui";
 
 /* Como agendar: é uma sequência de verdade, por isso a numeração. */
 export function Steps() {
   return (
-    <section id="agendar" className="relative bg-paper-200 pb-28 pt-14 sm:pb-40 lg:pb-48 sm:pt-20">
-      <CurveTop fill="#E9EEF6" />
-      <div className="mx-auto max-w-[88rem] px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <Kicker>Como agendar</Kicker>
-            <h2 className="font-display display-lg mt-6 text-[clamp(2.3rem,5vw,4.3rem)] leading-[1.02] tracking-tightest text-navy-500">
-              <SplitWords text="Três passos" className="block" />
-              <SplitWords text="*até o exame*" delay={0.12} className="block" accentClassName="italic text-navy-400" />
-            </h2>
-          </div>
-          <Reveal className="flex flex-wrap items-center gap-3">
+    <section id="agendar" className="border-y border-rule bg-paper py-16 sm:py-20 lg:py-24">
+      <div className={SECTION_GRID}>
+        <SectionHead title="Como agendar">
+          <p>O agendamento é feito pelo WhatsApp ou por telefone.</p>
+          <div className="mt-7 flex flex-wrap items-center gap-3 lg:flex-col lg:items-start">
             <PrimaryCta location="como_agendar">Agendar exame</PrimaryCta>
             <PhoneCta location="como_agendar" />
-          </Reveal>
-        </div>
+          </div>
+        </SectionHead>
 
-        <ol className="mt-12 grid gap-5 lg:mt-16 lg:grid-cols-3 lg:gap-8">
+        <ol className="lg:col-span-8">
           {STEPS.map((s, i) => (
-            <Reveal as="li" key={s.title} delay={i * 0.1} className="relative rounded-[1.8rem] bg-white p-7 shadow-soft sm:p-9">
-              <span aria-hidden className="font-display block text-[3.6rem] leading-none text-navy-200">
+            <li key={s.title} className="grid grid-cols-[2.25rem_1fr] gap-x-3 border-t border-rule py-6 first:border-navy-500 last:border-b sm:grid-cols-[3.5rem_1fr]">
+              <span aria-hidden className="nums text-[1.4rem] font-medium leading-tight text-navy-300">
                 {i + 1}
               </span>
-              <h3 className="font-display mt-5 text-[1.55rem] leading-tight text-navy-500 sm:text-[1.8rem]">{s.title}</h3>
-              <p className="mt-3 text-pretty text-[16.5px] leading-relaxed text-ink-soft lg:text-[17.5px]">{noBreakPhone(s.text)}</p>
-            </Reveal>
+              <div>
+                <h3 className="h3 text-navy-500">{s.title}</h3>
+                <p className="mt-1.5 max-w-[36rem] text-pretty text-[0.98rem] text-ink-muted">{noBreakPhone(s.text)}</p>
+              </div>
+            </li>
           ))}
         </ol>
       </div>

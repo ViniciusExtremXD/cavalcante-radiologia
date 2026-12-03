@@ -4,18 +4,25 @@
 
 @layer base {
   html {
-    font-family: "Open Sauce One", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+    font-family: "Fira Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
-    background: #f5f7fb;
-    color: #151a30;
+    background: #ffffff;
+    color: #1a1f33;
     overflow-x: clip;
     /* Público amplo (inclusive idosos): texto base grande e entrelinha folgada. */
     font-size: 17px;
-    line-height: 1.65;
+    line-height: 1.6;
+    font-feature-settings: "tnum" 0;
   }
   @media (min-width: 1024px) {
     body {
@@ -23,25 +30,15 @@
     }
   }
 
-  /*
-   * Bodoni Moda: didone como o "Cavalcante" do logo. O tamanho óptico fica fixo e baixo (em vez de acompanhar
-   * o corpo): assim as hastes finas e o hífen de "Raio-X" continuam visíveis, inclusive no celular.
-   * `.display-lg` (títulos de seção e do topo) sobe um pouco o contraste.
-   */
-  .font-display {
-    font-family: "Bodoni Moda Variable", Georgia, serif;
-    font-weight: 600;
-    font-optical-sizing: none;
-    font-variation-settings: "opsz" 12;
-  }
-  .font-display.display-lg {
-    font-variation-settings: "opsz" 20;
+  /* O cabeçalho fica preso no topo: as âncoras param logo abaixo dele. */
+  section[id] {
+    scroll-margin-top: 4.5rem;
   }
 
   :focus-visible {
     outline: 2px solid #172161;
     outline-offset: 3px;
-    border-radius: 10px;
+    border-radius: 4px;
   }
   .on-dark :focus-visible,
   .on-dark:focus-visible {
@@ -50,33 +47,55 @@
 
   ::selection {
     background: #b9c4e6;
-    color: #0b0f22;
+    color: #0c133b;
   }
 }
 
 @layer components {
-  /* Rótulo de seção: versalete espaçado, como nos outros sites da casa. */
-  .caps {
-    font-size: 0.74rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    line-height: 1.4;
+  /* Títulos: mesmo desenho do texto, peso médio e entrelinha curta. Sem palavra de destaque. */
+  .h1 {
+    font-size: clamp(2.05rem, 6.6vw, 3.5rem);
+    line-height: 1.08;
+    font-weight: 500;
+    letter-spacing: -0.022em;
+  }
+  .h2 {
+    font-size: clamp(1.7rem, 4.4vw, 2.4rem);
+    line-height: 1.14;
+    font-weight: 500;
+    letter-spacing: -0.018em;
+  }
+  .h3 {
+    font-size: clamp(1.2rem, 2.6vw, 1.4rem);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.008em;
+  }
+  /* Rótulo pequeno (cabeçalho de coluna, nome de campo): condensado, caixa normal. */
+  .label {
+    font-family: "Fira Sans Condensed", "Fira Sans", system-ui, sans-serif;
+    font-size: 0.86rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+  }
+  .nums {
+    font-variant-numeric: tabular-nums;
   }
 
-  /*
-   * Filme de raio-X: cantos arredondados e o chanfro de orientação na borda, como nas radiografias
-   * que a clínica entrega. É a moldura de todas as fotos do site.
-   */
-  .film {
-    border-radius: 1.6rem;
-    -webkit-mask-image: radial-gradient(circle at right -2px top 4.25rem, transparent 0.72rem, #000 0.78rem);
-    mask-image: radial-gradient(circle at right -2px top 4.25rem, transparent 0.72rem, #000 0.78rem);
-  }
-  .film-left {
-    border-radius: 1.6rem;
-    -webkit-mask-image: radial-gradient(circle at left -2px top 4.25rem, transparent 0.72rem, #000 0.78rem);
-    mask-image: radial-gradient(circle at left -2px top 4.25rem, transparent 0.72rem, #000 0.78rem);
+  .btn {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border-radius: 6px;
+    padding: 0 1.25rem;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   }
 }
 
@@ -89,41 +108,44 @@
   }
 }
 
-/* Lenis smooth scroll */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
-/* Brilho de fundo sem filter: gradiente radial é quase de graça, blur grande não é. */
-.glow {
-  background: radial-gradient(closest-side, rgb(var(--glow) / var(--glow-a, 0.5)), rgb(var(--glow) / 0));
-}
-
-/* Abertura: se por algum motivo o JavaScript não tirar a cortina, ela some sozinha depois de 6 s. */
-@keyframes preloader-failsafe {
-  to {
+/* Único movimento de entrada do site: o topo aparece em sequência curta ao carregar. */
+@keyframes rise {
+  from {
     opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
-.cav-preloader {
-  animation: preloader-failsafe 0.6s ease 6s forwards;
+.rise {
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
 }
 
-/* Animação infinita fora da tela fica em pausa (ver lib/visibility.ts). */
-.anim-paused {
-  animation-play-state: paused !important;
+/* Resposta das perguntas: abre e fecha pela altura da linha da grade. */
+.collapse-row {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s ease;
+}
+.collapse-row[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.collapse-row > div {
+  overflow: hidden;
+  min-height: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .collapse-row {
+    transition: none;
+  }
 }
 
 /* Com o aviso de cookies aberto no celular, a barra de contato sobe para não ficar por baixo dele. */
@@ -131,17 +153,4 @@ html.lenis body {
   html[data-cookie="open"] .wa-bar {
     bottom: var(--cookie-h, 0px);
   }
-}
-
-/* Versão calma (ver src/lib/motion-pref.ts): nada de loop infinito para quem pediu menos movimento. */
-@media (prefers-reduced-motion: reduce) {
-  html:not(.motion-full) .animate-spin-slow,
-  html:not(.motion-full) .animate-pulse-ring {
-    animation: none !important;
-  }
-}
-
-/* Seções recebem foco ao navegar pelo menu (acessibilidade), mas sem contorno na seção inteira */
-section[tabindex="-1"]:focus {
-  outline: none;
 }

@@ -1,97 +1,58 @@
-import { Baby, CalendarCheck, FileText, MapTrifold } from "@phosphor-icons/react";
-import { photo } from "../data/site";
-import { ClipReveal, CurveTop, Kicker, ParallaxImage, Reveal, SplitWords } from "../components/motion";
-
-const CARE = photo("atendimento");
-const XRAY = photo("sala-raio-x");
-const DEXA = photo("densitometro");
+import { CONTAINER, Picture } from "../components/ui";
 
 /* Fatos do flyer de serviços, sem adjetivo. */
 const FACTS = [
-  { icon: FileText, text: "Raio-X digital com laudo médico" },
-  { icon: Baby, text: "Atendimento adulto e infantil" },
-  { icon: CalendarCheck, text: "Exames com hora marcada" },
-  { icon: MapTrifold, text: "Cotia e região" },
+  { k: "Laudo", v: "Raio-X digital com laudo médico" },
+  { k: "Público", v: "Atendimento adulto e infantil" },
+  { k: "Agendamento", v: "Exames com hora marcada" },
+  { k: "Região", v: "Cotia e região" },
 ];
 
 /*
- * Fotos reais da clínica. Título e frase vêm do material dela: "Na Cavalcante seu exame é feito com conforto
- * e segurança" (vídeo) e "Cuidar da sua saúde é a nossa prioridade!" (flyer do convênio).
+ * Fotos reais da clínica, lado a lado na mesma altura. Título e frase vêm do material dela:
+ * "Na Cavalcante seu exame é feito com conforto e segurança" (vídeo) e "Cuidar da sua saúde é a nossa prioridade!" (flyer).
  */
 export function Clinic() {
   return (
-    <section id="clinica" className="relative overflow-x-clip bg-white pb-28 pt-14 sm:pb-40 lg:pb-48 sm:pt-20">
-      <CurveTop fill="#FFFFFF" />
-      <div className="mx-auto max-w-[88rem] px-5 sm:px-8 lg:px-12">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
-          <div className="lg:col-span-7">
-            <Kicker>A clínica</Kicker>
-            <h2 className="font-display display-lg mt-6 text-[clamp(2.3rem,5vw,4.3rem)] leading-[1.02] tracking-tightest text-navy-500">
-              <SplitWords text="Seu exame com" className="block" />
-              <SplitWords text="*conforto e segurança*" delay={0.12} className="block" accentClassName="italic text-navy-400" />
-            </h2>
-          </div>
-          <Reveal delay={0.1} className="lg:col-span-5">
-            <p className="max-w-[30rem] text-pretty text-[17.5px] leading-relaxed text-ink-soft lg:text-[18.5px]">
-              Cuidar da sua saúde é a nossa prioridade. Veja as salas e os equipamentos em que os exames são feitos.
-            </p>
-          </Reveal>
+    <section id="clinica" className="bg-white py-16 sm:py-20 lg:py-24">
+      <div className={CONTAINER}>
+        <div className="grid gap-y-4 lg:grid-cols-12 lg:items-end lg:gap-x-12">
+          <h2 className="h2 text-balance text-navy-500 lg:col-span-6">Seu exame feito com conforto e segurança</h2>
+          <p className="max-w-[30rem] text-pretty text-ink-muted lg:col-span-5 lg:col-start-8">
+            Cuidar da sua saúde é a nossa prioridade. Estas são as salas e os equipamentos em que os exames são feitos.
+          </p>
         </div>
 
-        <div className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-12 lg:gap-x-8">
-          <figure className="sm:col-span-2 lg:col-span-5 lg:row-span-2">
-            <ClipReveal from="bottom" className="aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/5]">
-              <ParallaxImage
-                {...CARE}
-                sizes="(min-width: 1024px) 38vw, 92vw"
-                alt="Profissional da Cavalcante Radiologia conversando com uma paciente na sala de densitometria"
-                amount={4}
-                position="50% 30%"
-                className="film h-full w-full bg-paper-300"
-              />
-            </ClipReveal>
-            <figcaption className="mt-3 text-[14.5px] text-ink-soft">Conversa antes do exame, na sala de densitometria</figcaption>
+        {/* Proporções 4:5, 16:9 e 4:5: com essas larguras relativas, as três fotos ficam com a mesma altura. */}
+        <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 lg:mt-12 lg:grid-cols-[0.8fr_1.7778fr_0.8fr] lg:gap-x-6">
+          <figure>
+            <Picture
+              name="atendimento"
+              sizes="(min-width: 1024px) 270px, 46vw"
+              alt="Profissional da Cavalcante Radiologia conversando com uma paciente na sala de densitometria"
+              position="50% 30%"
+              className="aspect-[4/5] w-full"
+            />
+            <figcaption className="mt-2.5 text-[0.86rem] leading-snug text-ink-muted">Conversa antes do exame</figcaption>
           </figure>
-
-          <figure className="sm:col-span-2 lg:col-span-7">
-            <ClipReveal from="bottom" delay={0.1} className="aspect-[16/9]">
-              <ParallaxImage
-                {...XRAY}
-                sizes="(min-width: 1024px) 52vw, 92vw"
-                alt="Sala de raio-X digital, com a mesa de exame e o equipamento"
-                amount={4}
-                className="film h-full w-full bg-paper-300"
-              />
-            </ClipReveal>
-            <figcaption className="mt-3 text-[14.5px] text-ink-soft">Sala de raio-X digital</figcaption>
+          <figure className="order-first col-span-2 lg:order-none lg:col-span-1">
+            <Picture name="sala-raio-x" sizes="(min-width: 1024px) 600px, 92vw" alt="Sala de raio-X digital, com a mesa de exame e o equipamento" className="aspect-[16/9] w-full" />
+            <figcaption className="mt-2.5 text-[0.86rem] leading-snug text-ink-muted">Sala de raio-X digital</figcaption>
           </figure>
-
-          <figure className="lg:col-span-3">
-            <ClipReveal from="bottom" delay={0.15} className="aspect-[4/5]">
-              <ParallaxImage
-                {...DEXA}
-                sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 92vw"
-                alt="Equipamento de densitometria óssea e corporal"
-                amount={3}
-                className="film h-full w-full bg-paper-300"
-              />
-            </ClipReveal>
-            <figcaption className="mt-3 text-[14.5px] text-ink-soft">Equipamento de densitometria óssea e corporal</figcaption>
+          <figure>
+            <Picture name="densitometro" sizes="(min-width: 1024px) 270px, 46vw" alt="Equipamento de densitometria óssea e corporal" className="aspect-[4/5] w-full" />
+            <figcaption className="mt-2.5 text-[0.86rem] leading-snug text-ink-muted">Equipamento de densitometria</figcaption>
           </figure>
-
-          <Reveal delay={0.2} className="flex flex-col justify-center rounded-[1.6rem] bg-paper p-7 sm:p-8 lg:col-span-4">
-            <ul className="grid gap-5">
-              {FACTS.map(({ icon: Icon, text }) => (
-                <li key={text} className="flex items-center gap-4 text-[16.5px] font-semibold leading-snug text-navy-500">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-navy-500 shadow-soft">
-                    <Icon weight="regular" className="h-5 w-5" />
-                  </span>
-                  {text}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
         </div>
+
+        <dl className="mt-10 grid border-t border-navy-500 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
+          {FACTS.map((f) => (
+            <div key={f.k} className="border-b border-rule py-4 sm:pr-6 lg:border-b-0 lg:border-l lg:border-rule lg:px-6 lg:py-5 lg:first:border-l-0 lg:first:pl-0">
+              <dt className="label text-ink-muted">{f.k}</dt>
+              <dd className="mt-1 font-medium leading-snug text-navy-500">{f.v}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

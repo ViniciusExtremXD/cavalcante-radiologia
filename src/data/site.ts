@@ -56,6 +56,38 @@ export const WEEK: { label: string; slots: string[] }[] = [
   { label: "sábado", slots: ["08h às 11h"] },
 ];
 
+/* Faixas de atendimento em minutos desde a meia-noite, por dia da semana (0 = domingo). */
+const WEEKDAY: [number, number][] = [
+  [480, 720],
+  [840, 960],
+];
+export const SCHEDULE: [number, number][][] = [[], WEEKDAY, WEEKDAY, WEEKDAY, WEEKDAY, WEEKDAY, [[480, 660]]];
+
+function hourLabel(minutes: number): string {
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return `${String(h).padStart(2, "0")}h${m ? String(m).padStart(2, "0") : ""}`;
+}
+
+/*
+ * Situação do atendimento agora. O texto fala em "horário de atendimento" (e não "aberto"),
+ * porque o site não sabe de feriados.
+ */
+export function clinicStatus(now: { day: number; minutes: number }): { open: boolean; text: string } {
+  const today = SCHEDULE[now.day];
+  const current = today.find(([a, b]) => now.minutes >= a && now.minutes < b);
+  if (current) return { open: true, text: `Em horário de atendimento, até ${hourLabel(current[1])}` };
+  const later = today.find(([a]) => a > now.minutes);
+  if (later) return { open: false, text: `Fora do horário agora. Volta às ${hourLabel(later[0])}` };
+  for (let i = 1; i <= 7; i++) {
+    const day = (now.day + i) % 7;
+    if (!SCHEDULE[day].length) continue;
+    const when = i === 1 ? "amanhã" : WEEK[day].label;
+    return { open: false, text: `Fora do horário agora. Volta ${when}, às ${hourLabel(SCHEDULE[day][0][0])}` };
+  }
+  return { open: false, text: "Fora do horário de atendimento" };
+}
+
 /* Em texto corrido, o telefone não quebra no meio ("(11) 4614-" / "5732"). O JSON-LD usa o texto original. */
 const PHONE_NOWRAP = "(11)\u00A04614\u2060-\u20605732";
 export function noBreakPhone(text: string): string {
@@ -211,9 +243,6 @@ export const EXAMS: Exam[] = [
     text: ["Escanometria digital, que mede a diferença de comprimento entre os membros inferiores, e raio-X panorâmico de coluna e de membros inferiores."],
   },
 ];
-
-/* Faixa do hero */
-export const MARQUEE = ["Raio-X digital", "Densitometria óssea", "Densitometria corporal", "Mamografia digital", "Saúde ocupacional", "Escanometria"];
 
 /* ───────────────────────── Densitometria (folder "Densitometria Corporal", set/2025) ───────────────────────── */
 

@@ -1,7 +1,7 @@
 # Cavalcante Radiologia · site institucional
 
 Site de uma página da **Cavalcante Radiologia, clínica de radiologia em Cotia/SP**: raio-X digital com laudo médico, raio-X para saúde ocupacional, densitometria óssea e corporal, mamografia digital e escanometria.
-Mesma base da Crescer Pediatria Integrada e da Dra. Bianca Albuquerque: **Vite 5 + React 18 + TypeScript + Tailwind 3 + framer-motion + Lenis + Phosphor**, com o HTML pré-renderizado no build (SEO).
+Mesma base técnica da Crescer Pediatria Integrada e da Dra. Bianca Albuquerque: **Vite 5 + React 18 + TypeScript + Tailwind 3 + Phosphor**, com o HTML pré-renderizado no build (SEO).
 
 - Repositório: https://github.com/ViniciusExtremXD/cavalcante-radiologia (branch `main`)
 - Prévia: https://viniciusextremxd.github.io/cavalcante-radiologia/ (branch `gh-pages`, fora dos buscadores)
@@ -22,29 +22,29 @@ npm run qa           # com o preview rodando: capturas em qa/ (320/360/390/1440 
 
 ```
 src/data/site.ts           todo o conteúdo: contato, horário, exames, densitometria, convênio, passos, dúvidas + trackLead/pushEvent + photo()
-src/sections/*             Hero, Exams, Densitometry (abas corporal/óssea), Coverage (convênio e empresas), Clinic, Steps, Faq, Contact, Footer
-src/components/brand.tsx   logo oficial (arquivo SVG) e o trifólio geométrico dos usos decorativos
-src/components/motion.tsx  SplitWords, ScrollLitText, Reveal, ParallaxImage (com srcSet), ClipReveal, VelocityMarquee, Magnetic, Kicker, CurveTop
-src/components/chrome.tsx  abertura (logo entrando em foco), menu, barra de progresso, barra de contato do celular (WhatsApp + ligar), aviso de cookies (Consent Mode v2)
+src/sections/*             Hero, Exams, Densitometry (os dois exames lado a lado), Coverage (convênio e empresas), Clinic, Steps, Faq, Contact, Footer
+src/components/brand.tsx   logo oficial (arquivo SVG)
+src/components/ui.tsx      Picture (foto com srcSet), SectionHead (título de seção) e as classes da régua
+src/components/chrome.tsx  faixa de serviço (endereço, horário de hoje, telefone), cabeçalho e menu, barra de contato do celular (WhatsApp + ligar), aviso de cookies (Consent Mode v2)
 src/components/cta.tsx     links de WhatsApp, telefone, mapa, e-mail e Instagram, todos com medição
-src/lib/today.ts           dia da semana no horário de Brasília, para destacar o horário de "hoje"
-src/lib/motion-pref.ts     chave do "reduzir movimento" (hoje false: movimento completo para todos, como na Crescer e na Dra. Bianca)
+src/lib/today.ts           dia e hora no fuso de Brasília, para o horário de hoje
 public/images/             fotos da clínica em WebP (640, 1200 e 1600 px, com srcset)
 public/logo-cavalcante*.svg, simbolo.svg   logo vetorizado (versão para fundo claro e para fundo escuro) e só o trifólio
 ```
 
 ## Identidade
 
-- **Cores, tiradas dos flyers e do folder da clínica:** azul do logo `#172161` · vermelho do trifólio `#DC1832` · rosa da mamografia e do convênio `#FDD1E7` · fundo branco frio `#F5F7FB` (luz de negatoscópio, não creme). Derivados: `#111A4E` (bloco da densitometria) e `#0C133B` (rodapé).
-- **Ritmo dos blocos:** branco frio (topo) → branco (exames) → azul-escuro (densitometria, a "sala escura") → branco frio (convênio e empresas) → branco (a clínica) → azul-acinzentado claro (como agendar) → branco frio (dúvidas) → azul do logo (endereço e horários) → azul mais fundo (rodapé). Transições em curva (`CurveTop`), menos entre o topo e os exames, que emendam pela faixa.
-- **Contraste (WCAG):** fundo claro: texto `#151A30` 16:1, texto secundário `#48506E` 7,5:1, azul do logo 14:1, vermelho só em título e ícone (4,6:1). Blocos azuis: branco 15:1 ou mais, `#B9C4E6` 9:1 ou mais. Rosa `#FDD1E7`: texto azul 11:1.
-- **Fontes:** Bodoni Moda (didone, como o "Cavalcante" do logo) nos títulos, com tamanho óptico fixo e baixo para as hastes finas não sumirem; Open Sauce One (a fonte do folder impresso da clínica) no texto, 17 px no celular e 18 px no desktop. Telefone, horário e endereço ficam sempre na sem serifa: o "1" da Bodoni parece um "I".
-- **Logo:** vetorizado a partir do arquivo embutido no folder (`Folder densitometria corporal.pdf`, 834×225 px com transparência). Nunca redesenhado: cabeçalho, abertura, menu, rodapé, 404 e política usam o arquivo. O trifólio geométrico (`Trefoil`) é só para separador da faixa, marca-d'água e favicon.
-- **Fotos como filmes de raio-X:** cantos arredondados e o chanfro de orientação na borda (classes `.film` e `.film-left`). No topo, a foto fica sobre um painel branco aceso e "revela" de preto e branco para cor.
+- **Direção:** site institucional sóbrio, organizado como uma ficha: uma régua de 12 colunas (título em 4, conteúdo em 8), fios finos, tabelas e listas no lugar de cartões. Sem palavra em destaque nos títulos, sem rótulo em caixa-alta, sem pílulas, sombras, degradês ou fotos sobrepostas.
+- **Cores, tiradas dos flyers e do folder da clínica:** azul do logo `#172161` e vermelho do trifólio `#DC1832` (só no logo e no marcador "hoje"). Fundo branco, faixas em cinza frio `#F3F5F8`, fios `#D7DCE6`. Derivados: `#111A4E` (bloco da densitometria e faixa de serviço) e `#0C133B` (rodapé).
+- **Ritmo dos blocos:** branco (topo) → cinza (ficha: horário de hoje, endereço, telefone, convênio) → branco (exames, em tabela) → azul-escuro (densitometria, único bloco escuro do miolo) → cinza (convênio e empresas) → branco (a clínica) → cinza (como agendar) → branco (dúvidas) → cinza (endereço, horário e contato) → azul mais fundo (rodapé).
+- **Fonte:** Fira Sans (humanista, algarismos claros para telefone e horário) em tudo, peso 500 nos títulos; Fira Sans Condensed só nos rótulos pequenos. Texto de 17 px no celular e 18 px no desktop. O logo é a única serifa da página.
+- **Logo:** vetorizado a partir do arquivo embutido no folder (`Folder densitometria corporal.pdf`, 834×225 px com transparência). Nunca redesenhado: cabeçalho, rodapé, 404 e política usam o arquivo.
+- **Fotos:** retângulos de canto discreto (4 px), sem moldura nem efeito. Na seção da clínica, as três ficam lado a lado na mesma altura.
+- **Horário de hoje:** o site calcula no navegador (fuso de Brasília) o horário do dia e se está "em horário de atendimento". Não conhece feriados, por isso não diz "aberto".
 
 ## Movimento
 
-`RESPECT_REDUCED_MOTION = false` em `src/lib/motion-pref.ts`: todo mundo vê o movimento completo (abertura com o logo, títulos palavra por palavra, fotos abrindo de baixo para cima, parallax leve, faixa que acelera com a rolagem, rolagem suave). Com `true`, quem tem "reduzir movimento" no sistema vê só fades e recortes.
+Quase nenhum, de propósito: o topo aparece em sequência curta ao carregar (`.rise`) e as respostas das dúvidas abrem pela altura. Quem pede "reduzir movimento" no sistema não vê nem isso. Sem abertura, parallax, faixa rolante ou rolagem suave por biblioteca.
 
 ## Medição
 
