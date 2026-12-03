@@ -1,0 +1,313 @@
+/*
+ * Conteúdo do site. Fontes (material enviado pelo gestor de tráfego em 03/12/2026 e site atual da clínica):
+ *  - "Flyer de Serviços de Radiologia em Cotia.png": exames, horário, endereço com CEP, telefone.
+ *  - "Divulgação convenio Cotia saude caixa.png": convênio Saúde Caixa e os exames cobertos; "Fixo e WhatsApp".
+ *  - "Folder densitometria corporal.pdf": textos de densitometria corporal e óssea, e-mail, outros exames.
+ *  - cavalcanteradiologia.com.br (site atual): escanometria, "10 minutos, sem preparo especial", WhatsApp.
+ * O que ainda precisa de confirmação está no README ("A confirmar com a clínica").
+ */
+
+import { originTag } from "../lib/attribution";
+
+export const CLINIC = {
+  name: "Cavalcante Radiologia",
+  city: "Cotia/SP",
+  /* Mesmo número para ligação e WhatsApp ("Fixo e WhatsApp", flyer do convênio). */
+  phoneDisplay: "(11) 4614-5732",
+  phoneTel: "tel:+551146145732",
+  whatsappNumber: "551146145732",
+  email: "cavalcanteradiologia@gmail.com",
+  /*
+   * A confirmar: o site atual aponta para "cavalcante_radiologia" e o vídeo enviado mostra "@cavalcanteradiologia".
+   * Enquanto estiver vazio, nenhum link de Instagram aparece no site.
+   */
+  instagramHandle: "",
+  /* Exigência do CFM (Res. 2.336/2023) para clínicas: nome, CRM e RQE do diretor técnico. Vazio = não aparece. */
+  technicalDirector: "",
+  insurance: "Saúde Caixa",
+  address: {
+    street: "Rua Benedito Lemos Leite, 84",
+    district: "Jd. Monte Serrat, Centro",
+    city: "Cotia/SP",
+    cep: "06717-160",
+    oneLine: "Rua Benedito Lemos Leite, 84, Jd. Monte Serrat, Centro, Cotia/SP, 06717-160",
+  },
+  hours: [
+    { days: "Segunda a sexta", time: "08h às 12h e 14h às 16h" },
+    { days: "Sábado", time: "08h às 11h" },
+  ],
+  openingHours: [
+    { dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "12:00" },
+    { dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "14:00", closes: "16:00" },
+    { dayOfWeek: ["Saturday"], opens: "08:00", closes: "11:00" },
+  ],
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Rua+Benedito+Lemos+Leite%2C+84+-+Cotia+-+SP%2C+06717-160",
+  mapsEmbed: "https://www.google.com/maps?q=Rua+Benedito+Lemos+Leite,+84+-+Cotia+-+SP,+06717-160&hl=pt-BR&z=16&output=embed",
+};
+
+/* Horário por dia da semana (0 = domingo), para destacar "hoje" no site. */
+export const WEEK: { label: string; slots: string[] }[] = [
+  { label: "domingo", slots: [] },
+  { label: "segunda", slots: ["08h às 12h", "14h às 16h"] },
+  { label: "terça", slots: ["08h às 12h", "14h às 16h"] },
+  { label: "quarta", slots: ["08h às 12h", "14h às 16h"] },
+  { label: "quinta", slots: ["08h às 12h", "14h às 16h"] },
+  { label: "sexta", slots: ["08h às 12h", "14h às 16h"] },
+  { label: "sábado", slots: ["08h às 11h"] },
+];
+
+/* Em texto corrido, o telefone não quebra no meio ("(11) 4614-" / "5732"). O JSON-LD usa o texto original. */
+const PHONE_NOWRAP = "(11)\u00A04614\u2060-\u20605732";
+export function noBreakPhone(text: string): string {
+  return text.split(CLINIC.phoneDisplay).join(PHONE_NOWRAP);
+}
+
+export function assetUrl(path: string): string {
+  const base = import.meta.env.BASE_URL || "/";
+  return `${base.endsWith("/") ? base : `${base}/`}${path.replace(/^\//, "")}`;
+}
+
+/* ───────────────────────── Fotos (todas da clínica; ver README, "De onde veio o conteúdo") ───────────────────────── */
+
+const PHOTOS = {
+  "tecnica-radiografia": { widths: [640, 1200, 1600], ratio: 1.25 },
+  "sala-densitometria": { widths: [640, 1200], ratio: 1.25 },
+  densitometro: { widths: [640, 1200], ratio: 1.25 },
+  "sala-raio-x": { widths: [640, 1200, 1600], ratio: 0.5625 },
+  "densitometro-detalhe": { widths: [640, 1200, 1600], ratio: 1.25 },
+  atendimento: { widths: [640, 1200, 1600], ratio: 1.25 },
+} as const;
+
+export type Photo = keyof typeof PHOTOS;
+
+export function photo(name: Photo) {
+  const { widths, ratio } = PHOTOS[name];
+  return {
+    src: assetUrl(`images/${name}-1200.webp`),
+    srcSet: widths.map((w) => `${assetUrl(`images/${name}-${w}.webp`)} ${w}w`).join(", "),
+    width: 1200,
+    height: Math.round(1200 * ratio),
+  };
+}
+
+/* ───────────────────────── WhatsApp ───────────────────────── */
+
+/* Uma mensagem só para os botões de agendar: o texto do WhatsApp nunca leva o nome de um exame (dado de saúde). */
+export const DEFAULT_WA_MESSAGE = "Olá! Vim pelo site da Cavalcante Radiologia e gostaria de agendar um exame.";
+export const QUESTION_WA_MESSAGE = "Olá! Vim pelo site da Cavalcante Radiologia e tenho uma dúvida.";
+export const BUSINESS_WA_MESSAGE = "Olá! Vim pelo site da Cavalcante Radiologia e gostaria de falar sobre exames ocupacionais para a minha empresa.";
+
+export function buildWhatsAppUrl(message: string = DEFAULT_WA_MESSAGE): string {
+  return `https://wa.me/${CLINIC.whatsappNumber}?text=${encodeURIComponent(withOrigin(message))}`;
+}
+
+/* Leva a origem do anúncio (utm_source / utm_campaign ou gclid) para a conversa, para quem atende saber de onde veio o contato. */
+function withOrigin(message: string): string {
+  const tag = originTag();
+  return tag ? `${message}\n\n${tag}` : message;
+}
+
+/* ───────────────────────── Medição (ver README, "Medição") ───────────────────────── */
+
+export type LeadChannel = "whatsapp" | "phone" | "maps" | "email" | "instagram";
+
+export function pushEvent(event: string, params: Record<string, string | number | undefined> = {}) {
+  if (typeof window === "undefined") return;
+  const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+  w.dataLayer = w.dataLayer || [];
+  w.dataLayer.push({ event, ...params });
+}
+
+const lastLead: Partial<Record<LeadChannel, number>> = {};
+
+function newLeadId() {
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+/**
+ * Clique em WhatsApp, telefone, mapa ou e-mail.
+ * - Sempre sai `lead_click` com o canal e o lugar do site onde a pessoa clicou. Nada além disso:
+ *   nenhum dado de saúde, nenhum nome de exame, nenhum dado do visitante.
+ * - `generate_lead` (a conversão) só sai no WhatsApp e no telefone, que são os canais de agendamento.
+ *   Mapa e e-mail ficam como microconversões, para não inflar as conversões dos anúncios.
+ * - `lead_id` é único por clique (vai como "ID da transação" no Google Ads, que descarta repetidos).
+ * - Toque duplo (mesmo canal em menos de 2 s) conta uma vez só.
+ */
+export function trackLead(channel: LeadChannel, location: string) {
+  const now = Date.now();
+  if (now - (lastLead[channel] ?? 0) < 2000) return;
+  lastLead[channel] = now;
+  const lead_id = newLeadId();
+  pushEvent("lead_click", { lead_channel: channel, lead_location: location, lead_id });
+  if (channel === "whatsapp" || channel === "phone") pushEvent("generate_lead", { method: channel, link_location: location, lead_id });
+}
+
+/* ───────────────────────── Navegação ───────────────────────── */
+
+export const NAV_LINKS = [
+  { href: "#exames", label: "Exames" },
+  { href: "#densitometria", label: "Densitometria" },
+  { href: "#convenio", label: "Convênio e empresas" },
+  { href: "#clinica", label: "A clínica" },
+  { href: "#duvidas", label: "Dúvidas" },
+  { href: "#contato", label: "Contato" },
+];
+
+/* ───────────────────────── Exames (nomes e textos do flyer, do folder e do site atual) ───────────────────────── */
+
+export type Exam = {
+  id: string;
+  name: string;
+  short: string;
+  text: string[];
+  points?: string[];
+  /* Coberto pelo convênio Saúde Caixa (flyer "Divulgação convênio") */
+  insured?: boolean;
+  more?: { href: string; label: string };
+};
+
+export const EXAMS: Exam[] = [
+  {
+    id: "raio-x",
+    name: "Raio-X digital",
+    short: "com laudo médico",
+    text: ["Raio-X digital com laudo médico, para todas as especialidades médicas. Atendimento adulto e infantil."],
+    insured: true,
+  },
+  {
+    id: "densitometria-ossea",
+    name: "Densitometria óssea",
+    short: "saúde dos ossos",
+    text: ["Exame para avaliar a saúde dos seus ossos e ajudar no diagnóstico precoce de condições como a osteoporose."],
+    insured: true,
+    more: { href: "#densitometria", label: "Quando é indicada" },
+  },
+  {
+    id: "densitometria-corporal",
+    name: "Densitometria corporal",
+    short: "composição corporal",
+    text: ["Exame de alta precisão que avalia a sua composição corporal em detalhes: gordura, massa magra e muscular e densidade óssea."],
+    insured: true,
+    more: { href: "#densitometria", label: "Como funciona e para quem é" },
+  },
+  {
+    id: "mamografia",
+    name: "Mamografia digital",
+    short: "com hora marcada",
+    text: ["Mamografia digital, feita com hora marcada. Na hora de agendar, a equipe passa as orientações para o dia do exame."],
+    insured: true,
+  },
+  {
+    id: "ocupacional",
+    name: "Raio-X para saúde ocupacional",
+    short: "inclusive laudo OIT",
+    text: ["Raio-X para exames de saúde ocupacional, inclusive com laudo OIT."],
+    more: { href: "#convenio", label: "Atendimento para empresas" },
+  },
+  {
+    id: "escanometria",
+    name: "Escanometria e raio-X panorâmico",
+    short: "coluna e membros inferiores",
+    text: ["Escanometria digital, que mede a diferença de comprimento entre os membros inferiores, e raio-X panorâmico de coluna e de membros inferiores."],
+  },
+];
+
+/* Faixa do hero */
+export const MARQUEE = ["Raio-X digital", "Densitometria óssea", "Densitometria corporal", "Mamografia digital", "Saúde ocupacional", "Escanometria"];
+
+/* ───────────────────────── Densitometria (folder "Densitometria Corporal", set/2025) ───────────────────────── */
+
+export const DENSITOMETRY = {
+  corporal: {
+    label: "Corporal",
+    title: "Você sabe do que seu corpo é feito?",
+    lead: "A densitometria corporal é um exame de alta precisão que avalia a sua composição corporal em detalhes. Seja para emagrecimento, ganho de massa ou performance esportiva, conhecer esses dados faz toda a diferença.",
+    measuresTitle: "O que o exame mede",
+    measures: ["Porcentagem de gordura corporal", "Massa magra e muscular", "Densidade óssea"],
+    listTitle: "Benefícios do exame",
+    list: [
+      "Avaliação detalhada de massa óssea, gordura e músculo",
+      "Acompanhamento da evolução física com precisão",
+      "Auxílio para personalizar treinos e dietas",
+      "Tecnologia segura, rápida e não invasiva",
+    ],
+    audienceTitle: "Indicada para",
+    audience: [
+      "Atletas e esportistas que querem melhorar a performance",
+      "Quem deseja emagrecer com saúde",
+      "Quem busca ganho de massa muscular",
+      "Profissionais da saúde que precisam de dados precisos para seus pacientes",
+    ],
+    /* Site atual da clínica: "10 minutos, sem preparo especial" (a confirmar, ver README). */
+    note: "O exame leva cerca de 10 minutos e não exige preparo especial.",
+  },
+  ossea: {
+    label: "Óssea",
+    title: "Um retrato da saúde dos seus ossos",
+    lead: "A densitometria óssea é um exame fundamental para avaliar a saúde dos seus ossos e diagnosticar precocemente condições como a osteoporose.",
+    listTitle: "Indicações",
+    list: [
+      "Avaliação da densidade mineral óssea",
+      "Diagnóstico e monitoramento da osteoporose",
+      "Prevenção de fraturas em idosos e atletas",
+      "Acompanhamento da resposta ao tratamento de doenças ósseas",
+    ],
+    note: "Na hora de agendar, a equipe passa as orientações para o dia do exame.",
+  },
+};
+
+/* "Aplicações práticas" (folder): quem usa o resultado da densitometria corporal */
+export const APPLICATIONS = [
+  { who: "Nutricionistas e médicos", what: "Ajuste de planos alimentares e de suplementação com base em dados precisos." },
+  { who: "Personal trainers e fisioterapeutas", what: "Desenvolvimento de treinos personalizados e reabilitação eficiente." },
+  { who: "Atletas e praticantes de exercícios", what: "Monitoramento da composição corporal e melhora do desempenho." },
+];
+
+/* ───────────────────────── Convênio (flyer "Divulgação convênio Saúde Caixa") ───────────────────────── */
+
+export const INSURED_EXAMS = ["Raio-X", "Mamografia", "Densitometria óssea e corporal"];
+
+/* ───────────────────────── Como agendar (é uma sequência de verdade) ───────────────────────── */
+
+export const STEPS = [
+  { title: "Chame no WhatsApp ou ligue", text: `O número é o mesmo: ${CLINIC.phoneDisplay}. Diga qual exame você precisa fazer.` },
+  { title: "Combine o dia e o horário", text: "Os exames são feitos com hora marcada, por isso é necessário agendar com antecedência." },
+  { title: "Venha até a clínica", text: `Estamos na ${CLINIC.address.street}, no Centro de Cotia.` },
+];
+
+/* ───────────────────────── Dúvidas (só o que sai do material da clínica; sem preço, sem promessa) ───────────────────────── */
+
+export const FAQ = [
+  {
+    q: "Preciso agendar para fazer o exame?",
+    a: `Sim. Os exames são feitos com hora marcada e é necessário agendar com antecedência. O agendamento é pelo WhatsApp ou por telefone, no mesmo número: ${CLINIC.phoneDisplay}.`,
+  },
+  {
+    q: "Quais exames a Cavalcante Radiologia faz?",
+    a: "Raio-X digital com laudo médico para todas as especialidades, raio-X para saúde ocupacional (inclusive com laudo OIT), densitometria óssea e corporal, mamografia digital, escanometria e raio-X panorâmico de coluna e de membros inferiores.",
+  },
+  {
+    q: "Vocês atendem convênio?",
+    a: "Atendemos o convênio Saúde Caixa para raio-X, mamografia e densitometria óssea e corporal. Para outras formas de atendimento e valores, fale com a nossa equipe pelo WhatsApp.",
+  },
+  {
+    q: "A clínica atende crianças?",
+    a: "Sim. O atendimento é adulto e infantil.",
+  },
+  {
+    q: "Qual a diferença entre a densitometria óssea e a corporal?",
+    a: "A densitometria óssea avalia a saúde dos ossos e ajuda no diagnóstico precoce de condições como a osteoporose. A densitometria corporal avalia a composição do corpo inteiro: porcentagem de gordura, massa magra e muscular e densidade óssea.",
+  },
+  {
+    q: "A densitometria corporal precisa de preparo?",
+    a: "O exame leva cerca de 10 minutos e não exige preparo especial. Na hora de agendar, a equipe confirma as orientações para o seu caso.",
+  },
+  {
+    q: "Vocês fazem raio-X para exames ocupacionais de empresas?",
+    a: "Sim. Fazemos raio-X para saúde ocupacional, inclusive com laudo OIT. Empresas podem combinar o atendimento dos colaboradores direto com a nossa equipe, pelo WhatsApp ou por telefone.",
+  },
+  {
+    q: "Onde fica a clínica e qual é o horário?",
+    a: `Ficamos na ${CLINIC.address.oneLine}. O atendimento é de segunda a sexta, das 08h às 12h e das 14h às 16h, e aos sábados, das 08h às 11h.`,
+  },
+];

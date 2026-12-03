@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: "Open Sauce One", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: #f5f7fb;
+    color: #151a30;
+    overflow-x: clip;
+    /* Público amplo (inclusive idosos): texto base grande e entrelinha folgada. */
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  @media (min-width: 1024px) {
+    body {
+      font-size: 18px;
+    }
+  }
+
+  /*
+   * Bodoni Moda: didone como o "Cavalcante" do logo. O tamanho óptico fica fixo e baixo (em vez de acompanhar
+   * o corpo): assim as hastes finas e o hífen de "Raio-X" continuam visíveis, inclusive no celular.
+   * `.display-lg` (títulos de seção e do topo) sobe um pouco o contraste.
+   */
+  .font-display {
+    font-family: "Bodoni Moda Variable", Georgia, serif;
+    font-weight: 600;
+    font-optical-sizing: none;
+    font-variation-settings: "opsz" 12;
+  }
+  .font-display.display-lg {
+    font-variation-settings: "opsz" 20;
+  }
+
+  :focus-visible {
+    outline: 2px solid #172161;
+    outline-offset: 3px;
+    border-radius: 10px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: #ffffff;
+  }
+
+  ::selection {
+    background: #b9c4e6;
+    color: #0b0f22;
+  }
+}
+
+@layer components {
+  /* Rótulo de seção: versalete espaçado, como nos outros sites da casa. */
+  .caps {
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  /*
+   * Filme de raio-X: cantos arredondados e o chanfro de orientação na borda, como nas radiografias
+   * que a clínica entrega. É a moldura de todas as fotos do site.
+   */
+  .film {
+    border-radius: 1.6rem;
+    -webkit-mask-image: radial-gradient(circle at right -2px top 4.25rem, transparent 0.72rem, #000 0.78rem);
+    mask-image: radial-gradient(circle at right -2px top 4.25rem, transparent 0.72rem, #000 0.78rem);
+  }
+  .film-left {
+    border-radius: 1.6rem;
+    -webkit-mask-image: radial-gradient(circle at left -2px top 4.25rem, transparent 0.72rem, #000 0.78rem);
+    mask-image: radial-gradient(circle at left -2px top 4.25rem, transparent 0.72rem, #000 0.78rem);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Brilho de fundo sem filter: gradiente radial é quase de graça, blur grande não é. */
+.glow {
+  background: radial-gradient(closest-side, rgb(var(--glow) / var(--glow-a, 0.5)), rgb(var(--glow) / 0));
+}
+
+/* Abertura: se por algum motivo o JavaScript não tirar a cortina, ela some sozinha depois de 6 s. */
+@keyframes preloader-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+.cav-preloader {
+  animation: preloader-failsafe 0.6s ease 6s forwards;
+}
+
+/* Animação infinita fora da tela fica em pausa (ver lib/visibility.ts). */
+.anim-paused {
+  animation-play-state: paused !important;
+}
+
+/* Com o aviso de cookies aberto no celular, a barra de contato sobe para não ficar por baixo dele. */
+@media (max-width: 767px) {
+  html[data-cookie="open"] .wa-bar {
+    bottom: var(--cookie-h, 0px);
+  }
+}
+
+/* Versão calma (ver src/lib/motion-pref.ts): nada de loop infinito para quem pediu menos movimento. */
+@media (prefers-reduced-motion: reduce) {
+  html:not(.motion-full) .animate-spin-slow,
+  html:not(.motion-full) .animate-pulse-ring {
+    animation: none !important;
+  }
+}
+
+/* Seções recebem foco ao navegar pelo menu (acessibilidade), mas sem contorno na seção inteira */
+section[tabindex="-1"]:focus {
+  outline: none;
+}
