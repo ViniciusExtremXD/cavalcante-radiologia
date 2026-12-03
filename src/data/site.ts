@@ -247,9 +247,9 @@ export const EXAMS: Exam[] = [
   },
   {
     id: "escanometria",
-    name: "Escanometria e RX panorâmicos",
+    name: "Escanometria, RX panorâmico para coluna (escoliose) e panorâmico de membros inferiores",
     short: "coluna e membros inferiores",
-    text: ["Escanometria, RX panorâmico para coluna (escoliose) e panorâmico de membros inferiores."],
+    text: ["Exames que mostram a coluna ou as pernas inteiras em uma única imagem."],
     more: { href: "#panoramicos", label: "Para que serve cada um" },
   },
 ];
