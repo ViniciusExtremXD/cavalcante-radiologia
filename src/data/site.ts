@@ -21,7 +21,7 @@ export const CLINIC = {
    * A confirmar: o site atual aponta para "cavalcante_radiologia" e o vídeo enviado mostra "@cavalcanteradiologia".
    * Enquanto estiver vazio, nenhum link de Instagram aparece no site.
    */
-  instagramHandle: "",
+  instagramHandle: "cavalcanteradiologia",
   /* Exigência do CFM (Res. 2.336/2023) para clínicas: nome, CRM e RQE do diretor técnico. Vazio = não aparece. */
   technicalDirector: "",
   insurance: "Saúde Caixa",
@@ -105,20 +105,24 @@ const PHOTOS = {
   "tecnica-radiografia": { widths: [640, 1200, 1600], ratio: 1.25 },
   "sala-densitometria": { widths: [640, 1200], ratio: 1.25 },
   densitometro: { widths: [640, 1200], ratio: 1.25 },
-  "sala-raio-x": { widths: [640, 1200, 1600], ratio: 0.5625 },
-  "densitometro-detalhe": { widths: [640, 1200, 1600], ratio: 1.25 },
-  atendimento: { widths: [640, 1200, 1600], ratio: 1.25 },
+  /* Fotos enviadas pela clínica em 04/12/2026 */
+  "sala-rx": { widths: [640, 1034], ratio: 1.5474 },
+  "sala-mamografia": { widths: [640, 1200], ratio: 1.3333 },
+  mamografo: { widths: [640, 1200], ratio: 1.3333 },
+  atendimento: { widths: [640, 949], ratio: 1.2508 },
 } as const;
 
 export type Photo = keyof typeof PHOTOS;
 
 export function photo(name: Photo) {
   const { widths, ratio } = PHOTOS[name];
+  // Arquivo padrão: o de 1200 px, ou o maior que existir (algumas fotos da clínica vieram com menos).
+  const base = (widths as readonly number[]).includes(1200) ? 1200 : widths[widths.length - 1];
   return {
-    src: assetUrl(`images/${name}-1200.webp`),
+    src: assetUrl(`images/${name}-${base}.webp`),
     srcSet: widths.map((w) => `${assetUrl(`images/${name}-${w}.webp`)} ${w}w`).join(", "),
-    width: 1200,
-    height: Math.round(1200 * ratio),
+    width: base,
+    height: Math.round(base * ratio),
   };
 }
 
@@ -255,36 +259,44 @@ export const EXAMS: Exam[] = [
 ];
 
 /* ───────────────────────── Mamografia (mensagem da clínica, 03/12/2026) ─────────────────────────
- * Fora por ora, até confirmar com a clínica e à luz da Res. CFM 2.336/2023: "único na cidade" (exclusividade),
- * "moderníssimo" e "maior acurácia" (superlativo e promessa de resultado). Ver README.
+ * Textos enviados pela clínica em 04/12/2026. Fora, à luz da Res. CFM 2.336/2023: "único na cidade" e
+ * "melhor equipamento da região" (exclusividade e superlativo), "moderníssimo" e "maior acurácia". Ver README.
  */
 export const MAMMOGRAPHY = {
   lead: "A mamografia é um serviço novo na Cavalcante, feito em equipamento digital, com hora marcada, aqui no Centro de Cotia.",
   points: [
-    { title: "Imagem digital", text: "A imagem sai na hora, em alta definição, e o médico pode ampliar e ajustar o contraste ao analisar cada detalhe." },
-    { title: "Atendimento acolhedor", text: "A equipe explica cada etapa antes de começar e faz o posicionamento com cuidado, para o exame ser o mais tranquilo possível." },
+    { title: "Imagem digital", text: "Equipamento com imagens em alta definição. Exame padrão ouro para prevenção e diagnóstico do câncer de mama." },
+    { title: "Atendimento acolhedor", text: "A equipe explica cada etapa antes de começar o exame, com todo cuidado para torná-lo o mais tranquilo possível." },
     { title: "Rápido e com hora marcada", text: "Você chega no horário combinado e recebe as orientações para o dia do exame já no agendamento." },
     { title: `Convênio ${CLINIC.insurance}`, text: "A mamografia digital está entre os exames cobertos pelo convênio." },
+  ],
+  when: "Na prevenção e no diagnóstico do câncer de mama.",
+  forWhom: [
+    "Mulheres e homens com caso de câncer na família ou com alguma alteração perceptível nas mamas, em qualquer idade (sob indicação médica).",
+    "Mulheres acima dos 45 anos, de forma preventiva, mesmo sem sintomas.",
   ],
 };
 
 /* ───────────────────────── Panorâmicos e escanometria ───────────────────────── */
-/* Nomes e imagens dos cards do catálogo da clínica (WhatsApp, 03/12/2026); identificação de paciente removida das imagens. */
+/* Imagens enviadas pela clínica em 04/12/2026, direto do equipamento; nome, código, idade e data dos pacientes removidos. */
 export const PANORAMICS = [
   {
     name: "Escanometria (escanograma)",
     text: "Mede a diferença de comprimento entre as pernas (membros inferiores), com uma régua milimetrada na própria imagem.",
-    image: { file: "exame-escanometria.webp", width: 408, height: 870, alt: "Exemplo de escanometria: radiografia dos membros inferiores, do quadril aos pés, com régua milimetrada ao centro" },
+    images: [{ file: "exame-escanometria.webp", width: 690, height: 1480, alt: "Exemplo de escanometria: radiografia dos membros inferiores, do quadril aos pés, com régua milimetrada ao centro" }],
   },
   {
     name: "RX panorâmico de coluna (escoliose)",
     text: "Mostra a coluna vertebral inteira para avaliar a estrutura óssea. É um exame importante no diagnóstico da escoliose e de outras alterações da coluna.",
-    image: { file: "exame-panoramico-coluna.webp", width: 268, height: 412, alt: "Exemplo de raio-X panorâmico da coluna vertebral inteira, de frente e de perfil" },
+    images: [
+      { file: "exame-panoramico-coluna.webp", width: 576, height: 1488, alt: "Exemplo de raio-X panorâmico da coluna vertebral inteira, de frente" },
+      { file: "exame-panoramico-coluna-perfil.webp", width: 668, height: 1480, alt: "Exemplo de raio-X panorâmico da coluna vertebral inteira, de perfil" },
+    ],
   },
   {
     name: "Panorâmico de membros inferiores",
     text: "Mostra as pernas inteiras, do quadril aos pés, em uma única imagem, para avaliar o alinhamento.",
-    image: { file: "exame-panoramico-mmii.webp", width: 313, height: 974, alt: "Exemplo de raio-X panorâmico dos membros inferiores, do quadril aos pés" },
+    images: [{ file: "exame-panoramico-mmii.webp", width: 576, height: 1600, alt: "Exemplo de raio-X panorâmico dos membros inferiores, do quadril aos pés" }],
   },
 ];
 

@@ -42,11 +42,10 @@ public/logo-cavalcante*.svg, simbolo.svg   logo vetorizado (versão para fundo c
 - **Fotos:** retângulos de canto discreto (4 px), sem moldura nem efeito. Na seção da clínica, as três ficam lado a lado na mesma altura.
 - **Horário de hoje:** o site calcula no navegador (fuso de Brasília) o horário do dia e se está "em horário de atendimento". Não conhece feriados, por isso não diz "aberto".
 
-### Pedidos da clínica em 03/12 (via Felipe)
+### Pedidos da clínica (03/12 e 04/12, via Felipe)
 
-- Feito: nomes coloridos no topo (raio-X azul, densitometria vermelho, mamografia rosa, com "digital"), seção da mamografia em destaque, seção "Escanometria e RX panorâmicos" com a varredura na sala de raio-X e as imagens dos cards do catálogo (identificação de paciente removida). Preços dos cards não entraram.
-- Pendente: foto do mamógrafo (entra uma `XrayScene` no topo de `Mammography.tsx`); imagem do panorâmico de coluna em resolução maior (o card só tinha 206 px).
-- A confirmar (Res. CFM 2.336/2023): "único na cidade", "moderníssimo" e "maior acurácia" ficaram fora do texto da mamografia.
+- Feito: topo com uma linha por exame (Raio-X azul, Densitometria óssea e corporal vermelho, Mamografia digital rosa, Em Cotia azul), mamografia com a sala na varredura e os textos da clínica (imagem digital, atendimento acolhedor, quando e para quem é indicada), sala de raio-X nova (menos poluída) na varredura dos panorâmicos e na galeria, imagens dos exames direto do equipamento (nome, código, idade e data dos pacientes cortados), foto do atendimento trocada (recorte com menos da paciente, que não dá para substituir), painel do densitômetro trocado pelo mamógrafo na galeria, Instagram @cavalcanteradiologia no contato e no rodapé.
+- Fora (Res. CFM 2.336/2023), até a clínica decidir: "único na cidade", "melhor equipamento da região", "moderníssimo", "maior acurácia". Preços dos cards do catálogo também não entraram.
 
 ## Movimento
 

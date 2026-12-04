@@ -9,11 +9,12 @@ const FACTS = [
   { k: "Região", v: "Cotia e região" },
 ];
 
+/* Fotos da clínica; atendimento, sala de raio-X e mamógrafo trocados a pedido da clínica em 04/12/2026. */
 const GALLERY: { name: Photo; wide?: boolean; alt: string; caption: string; position?: string }[] = [
-  { name: "atendimento", alt: "Profissional da Cavalcante Radiologia conversando com uma paciente na sala de densitometria", caption: "Conversa antes do exame", position: "50% 30%" },
-  { name: "sala-raio-x", wide: true, alt: "Sala de raio-X digital, com a mesa de exame e o equipamento", caption: "Sala de raio-X digital" },
+  { name: "atendimento", alt: "Profissional da Cavalcante Radiologia posicionando o equipamento de raio-X para o exame de uma paciente", caption: "Atendimento na sala de raio-X", position: "50% 30%" },
+  { name: "sala-rx", alt: "Sala de raio-X digital, com a mesa de exame e o equipamento", caption: "Sala de raio-X digital", position: "50% 55%" },
   { name: "densitometro", alt: "Equipamento de densitometria óssea e corporal", caption: "Equipamento de densitometria" },
-  { name: "densitometro-detalhe", alt: "Detalhe do painel do equipamento de densitometria durante um exame", caption: "Painel do densitômetro", position: "35% 42%" },
+  { name: "mamografo", alt: "Mamógrafo digital da Cavalcante Radiologia", caption: "Mamógrafo digital", position: "70% 50%" },
 ];
 
 /*

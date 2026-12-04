@@ -59,10 +59,23 @@
     font-weight: 500;
     letter-spacing: -0.035em;
   }
-  /* O título do topo é longo (três exames com nome completo): um degrau abaixo do .h1. */
+  /* O título do topo tem uma linha por exame: a maior ("Densitometria óssea e corporal") cabe inteira
+     na coluna de texto a partir de 640 px; no celular ela pode quebrar. */
   .h1.hero-title {
-    font-size: clamp(2.1rem, 5.1vw, 4.1rem);
-    line-height: 1.02;
+    /* "Densitometria óssea e corporal" mede ~13,4em: o tamanho acompanha a largura útil para caber numa linha. */
+    font-size: min(2.6rem, calc((100vw - 2.6rem) / 13.8));
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  @media (min-width: 640px) {
+    .h1.hero-title {
+      font-size: min(2.85rem, calc((100vw - 4.2rem) / 13.8));
+    }
+  }
+  @media (min-width: 1024px) {
+    .h1.hero-title {
+      font-size: clamp(1.85rem, 3.55vw, 2.85rem);
+    }
   }
   .h2 {
     font-size: clamp(1.95rem, 4.8vw, 3.2rem);

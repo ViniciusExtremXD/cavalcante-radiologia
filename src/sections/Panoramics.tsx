@@ -10,7 +10,7 @@ import { CONTAINER } from "../components/ui";
 export function Panoramics() {
   return (
     <section id="panoramicos" className="on-dark bg-navy-600 pb-16 text-white sm:pb-20 lg:pb-28">
-      <XrayScene name="sala-raio-x" alt="Sala de raio-X digital da Cavalcante Radiologia, com a mesa de exame e o equipamento" title="Escanometria e RX panorâmicos" position="50% 55%" />
+      <XrayScene name="sala-rx" alt="Sala de raio-X digital da Cavalcante Radiologia, com a mesa de exame e o equipamento" title="Escanometria e RX panorâmicos" position="50% 52%" />
 
       <div className={CONTAINER}>
         <div className="grid gap-y-8 pt-12 lg:grid-cols-12 lg:items-end lg:gap-x-12 lg:pt-16">
@@ -30,16 +30,19 @@ export function Panoramics() {
           {PANORAMICS.map((p) => (
             <li key={p.name}>
               <figure>
-                <div data-scan="" className="relative flex h-[380px] items-center justify-center overflow-hidden rounded-[4px] bg-black sm:h-[420px] lg:h-[460px]">
-                  <img
-                    src={assetUrl(`images/${p.image.file}`)}
-                    width={p.image.width}
-                    height={p.image.height}
-                    alt={p.image.alt}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-auto max-w-full object-contain"
-                  />
+                <div data-scan="" className="relative flex h-[380px] items-center justify-center gap-1 overflow-hidden rounded-[4px] bg-black sm:h-[420px] lg:h-[460px]">
+                  {p.images.map((img) => (
+                    <img
+                      key={img.file}
+                      src={assetUrl(`images/${img.file}`)}
+                      width={img.width}
+                      height={img.height}
+                      alt={img.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-auto min-w-0 object-contain"
+                    />
+                  ))}
                 </div>
                 <figcaption data-draw="top" className="mt-5 pt-5">
                   <h3 className="h3 text-white">{p.name}</h3>
